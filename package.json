@@ -1,0 +1,1 @@
+{ "name": "dostavaborova", "private": true, "type": "module", "scripts": { "build": "node src/build.mjs dist" }, "engines": { "node": ">=18" } }
