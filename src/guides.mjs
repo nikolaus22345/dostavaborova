@@ -20,7 +20,7 @@ export const GUIDES = [
     desc: 'Usporedba Nordmann jelke i smreke: cijena, trajnost, miris i iglice. Saznajte koje božićno drvce je bolje za vaš stan u Zagrebu.',
     html: `<table><thead><tr><th></th><th>Nordmann jelka</th><th>Smreka</th></tr></thead><tbody>
 <tr><td>Trajnost u stanu</td><td>4–6 tjedana</td><td>1–2 tjedna</td></tr><tr><td>Iglice</td><td>mekane, ne bodu</td><td>kratke, bodu</td></tr>
-<tr><td>Miris</td><td>blag</td><td>jak, klasičan</td></tr><tr><td>Cijena (150–175 cm)</td><td>od 55 €</td><td>od 29 €</td></tr></tbody></table>
+<tr><td>Miris</td><td>blag</td><td>jak, klasičan</td></tr><tr><td>Cijena (150–175 cm)</td><td>125 €</td><td>67 €</td></tr></tbody></table>
 <h2>Kada odabrati Nordmann?</h2><p>Kada drvce kitite rano, imate malu djecu ili ljubimce ili jednostavno ne želite usisavati iglice. <a href="/vrste/nordmann-jelka">Više o Nordmann jelki</a>.</p>
 <h2>Kada odabrati smreku?</h2><p>Kada želite tradicionalni miris, povoljniju cijenu i kitite tek pred Badnjak. <a href="/vrste/smreka">Više o smreki</a>.</p>` },
   { slug: 'koliki-bor-za-stan', title: 'Koliki bor kupiti? Visina prema stropu i prostoru', h1: 'Koliki bor odabrati za svoj stan', img: 'fireplace',
