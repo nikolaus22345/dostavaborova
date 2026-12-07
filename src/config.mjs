@@ -6,7 +6,8 @@ export const SITE = {
   phone: '+385 97 601 9558',
   phoneHref: '+385976019558',
   whatsapp: '385976019558',
-  email: '', // javni e-mail (prazno = ne prikazuje se); narudžbe idu na ORDER_EMAIL u Vercelu
+  email: '',
+  web3formsKey: '3cde3be0-2972-4b35-abd0-6f6df1edd3b1', // Web3Forms: narudžbe stižu na Nikolin Gmail (ključ nije tajan) // javni e-mail (prazno = ne prikazuje se); narudžbe idu na ORDER_EMAIL u Vercelu
   street: 'Sesvetska cesta 34', // prodajno mjesto
   city: 'Zagreb',
   postal: '10360',
