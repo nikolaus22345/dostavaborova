@@ -17,7 +17,9 @@ export default async function handler(req, res) {
     headers: { 'Content-Type': 'application/json', Accept: 'application/json', Origin: 'https://dostavaborova.com.hr', Referer: 'https://dostavaborova.com.hr/narudzba' },
     body: JSON.stringify({ _subject: `Nova narudžba bora – ${data['Drvce'] || ''}`, _template: 'table', _captcha: 'false', ...data }),
   });
-  const out = await r.json().catch(() => ({}));
+  const text = await r.text();
+  let out = {}; try { out = JSON.parse(text); } catch {}
   const ok = r.ok && String(out.success) === 'true';
-  return res.status(ok ? 200 : 502).json({ ok, message: out.message || null });
+  if (!ok) console.error('FormSubmit', r.status, text.slice(0, 300));
+  return res.status(ok ? 200 : 502).json({ ok, status: r.status, message: out.message || (ok ? null : text.slice(0, 160)) });
 }
