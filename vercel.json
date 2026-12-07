@@ -29,6 +29,26 @@
       ],
       "destination": "https://dostavaborova.com.hr/:path*",
       "permanent": true
+    },
+    {
+      "source": "/vrste/:t(obicna-jela|omorika|crni-bor|bijeli-bor|fraser-jela|nobilis-jela)/:rest*",
+      "destination": "/vrste",
+      "permanent": true
+    },
+    {
+      "source": "/vrste/:t(obicna-jela|omorika|crni-bor|bijeli-bor|fraser-jela|nobilis-jela)",
+      "destination": "/vrste",
+      "permanent": true
+    },
+    {
+      "source": "/vrste/:t/:s(100-125-cm|125-150-cm|150-175-cm|175-200-cm)",
+      "destination": "/vrste/:t",
+      "permanent": true
+    },
+    {
+      "source": "/dostava-borova/:loc/:t(obicna-jela|omorika|crni-bor|bijeli-bor|fraser-jela|nobilis-jela)",
+      "destination": "/dostava-borova/:loc",
+      "permanent": true
     }
   ]
 }

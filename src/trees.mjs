@@ -31,57 +31,35 @@ export const CREDITS = [
   ['Grana s češerom', 'https://unsplash.com/photos/closeup-photography-of-pine-tree-with-pinecone-Q1N9vX2Sp1g'],
 ];
 
-// Vrste stabala. price: početna cijena za 150–175 cm (EUR) — PROVJERITI.
+// Vrste stabala u ponudi. offers: maloprodajne cijene (nabavna × 2,1).
 export const TYPES = [
-  { slug: 'nordmann-jelka', name: 'Nordmann jelka', gen: 'Nordmann jelke', latin: 'Abies nordmanniana', img: 'hero', price: 125, hold: '4–6 tjedana', needles: 'meke, tamnozelene, ne bodu', scent: 'blag', combo: true,
+  { slug: 'nordmann-jelka', name: 'Nordmann jelka', gen: 'Nordmann jelke', latin: 'Abies nordmanniana', img: 'hero', offers: [{ size: '150-200-cm', label: '150–200 cm', price: 63 }, { size: '200-250-cm', label: '200–250 cm', price: 84 }, { size: '250-300-cm', label: '250–300 cm', price: 94.5 }], hold: '4–6 tjedana', needles: 'meke, tamnozelene, ne bodu', scent: 'blag', combo: true,
     short: 'Najprodavanije božićno drvce u Europi: guste, meke iglice koje se ne osipaju tjednima.',
     body: 'Nordmann jelka (kavkaska jela) potječe s Kavkaza, a danas se za božićno tržište uzgaja na plantažama diljem Europe. Iglice su plosnate, sjajne i tamnozelene, s dva svijetla pruga s donje strane. Ne bodu, pa je odličan izbor za obitelji s malom djecom i kućnim ljubimcima. Grane su čvrste i razmaknute u etažama, pa lijepo nose i teže staklene ukrase. Uz redovito zalijevanje Nordmann ostaje svjež i do šest tjedana, zbog čega ga mnogi kupuju već početkom prosinca.',
     pros: ['iglice gotovo ne opadaju', 'mekane iglice, sigurne za djecu', 'simetričan, pun oblik', 'čvrste grane za teške ukrase'], cons: ['blaži miris od smreke', 'skuplji od smreke'] },
-  { slug: 'obicna-jela', name: 'Obična jela', gen: 'obične jele', latin: 'Abies alba', img: 'pines', price: 102, hold: '3–4 tjedna', needles: 'mekane, sa srebrnastom donjom stranom', scent: 'izražen, smolast', combo: true,
-    short: 'Domaća jela iz europskih šuma – prirodan izgled, ugodan miris i dobra trajnost.',
-    body: 'Obična ili bijela jela autohtona je vrsta hrvatskih gorskih šuma, od Gorskog kotara do Like. Iglice su mekane, zaobljenih vrhova i sa srebrnastim prugama na donjoj strani. Krošnja je nešto prozračnija od Nordmanna, što mnogi vole jer se ukrasi bolje vide. Miris je izraženiji, smolast i "šumski". Uz vodu u stalku obična jela drži iglice tri do četiri tjedna.',
-    pros: ['ugodan šumski miris', 'prirodan, prozračan izgled', 'mekane iglice', 'povoljnija od Nordmanna'], cons: ['manje gusta krošnja', 'potrebno redovito zalijevanje'] },
-  { slug: 'smreka', name: 'Smreka', gen: 'smreke', latin: 'Picea abies', img: 'snowForest', price: 67, hold: '1–2 tjedna', needles: 'kratke, oštre', scent: 'jak, klasičan', combo: true,
+  { slug: 'smreka', name: 'Obična smreka', gen: 'obične smreke', latin: 'Picea abies', img: 'snowForest', offers: [{ size: null, label: 'po komadu', price: 42 }], hold: '1–2 tjedna', needles: 'kratke, oštre', scent: 'jak, klasičan', combo: true,
     short: 'Klasično, povoljno božićno drvce s najjačim mirisom – idealno za kraće blagdansko razdoblje.',
     body: 'Obična smreka je drvce koje se u Hrvatskoj tradicionalno kitilo desetljećima. Ima kratke, oštre iglice i jak, prepoznatljiv miris. Najpovoljnija je od svih vrsta, ali u toplom stanu brže gubi iglice – zato je savjetujemo kupiti nekoliko dana prije Badnjaka i držati je dalje od radijatora. Za terase, dvorišta i hladnije prostore smreka je odličan izbor.',
     pros: ['najpovoljnija cijena', 'najjači božićni miris', 'tradicionalan izgled'], cons: ['iglice opadaju brže u toplom', 'iglice bodu'] },
-  { slug: 'omorika', name: 'Omorika', gen: 'omorike', latin: 'Picea omorika', img: 'branch', price: 89, hold: '2–3 tjedna', needles: 'plosnate, s plavo-srebrnim naličjem', scent: 'svjež', combo: true,
-    short: 'Uska, vitka smreka s plavo-srebrnim odsjajem – stane i u manje stanove.',
-    body: 'Pančićeva omorika endemska je vrsta iz kanjona rijeke Drine, a uzgaja se i kao ukrasno drvo. Karakterizira je uska, stupasta krošnja zbog koje zauzima malo prostora – zato je savršena za manje stanove, hodnike i kutove dnevnog boravka. Iglice su sa donje strane srebrnaste, pa drvce pod lampicama lijepo svjetluca. Drži bolje od obične smreke.',
-    pros: ['uska krošnja, štedi prostor', 'srebrnasti odsjaj', 'bolja trajnost od smreke'], cons: ['manje mjesta za ukrase', 'ograničena ponuda većih visina'] },
-  { slug: 'srebrna-smreka', name: 'Srebrna smreka', gen: 'srebrne smreke', latin: 'Picea pungens', img: 'silver', price: 111, hold: '3–4 tjedna', needles: 'tvrde, plavičaste, bodljikave', scent: 'blag, smolast', combo: false,
+  { slug: 'srebrna-smreka', name: 'Srebrna smreka', gen: 'srebrne smreke', latin: 'Picea pungens', img: 'silver', offers: [{ size: null, label: 'po komadu', price: 63 }], hold: '3–4 tjedna', needles: 'tvrde, plavičaste, bodljikave', scent: 'blag, smolast', combo: true,
     short: 'Plavkasto-srebrna boja i čvrste grane: efektno drvce koje privlači poglede.',
     body: 'Srebrna ili bodljikava smreka potječe iz Sjeverne Amerike, a prepoznaje se po plavkasto-srebrnoj boji iglica. Grane su vrlo čvrste i drže i najteže ukrase. Iglice su tvrde i bodu, pa je bolje kititi u rukavicama. Odlično podnosi vanjske uvjete, pa je česta u tegli za terase i dvorišta.',
     pros: ['upečatljiva plava boja', 'vrlo čvrste grane', 'dobra trajnost'], cons: ['bodljikave iglice'] },
-  { slug: 'crni-bor', name: 'Crni bor', gen: 'crnog bora', latin: 'Pinus nigra', img: 'cone', price: 80, hold: '3–4 tjedna', needles: 'duge, u parovima', scent: 'smolast', combo: false,
-    short: 'Pravi bor s dugim iglicama – za one koji žele drugačiji, prirodni izgled.',
-    body: 'Iako u Hrvatskoj sva božićna drvca zovemo "borovima", pravi borovi imaju duge iglice u snopićima. Crni bor ima tamnozelene iglice duge 8–15 cm i pun, prirodan oblik. Dobro drži iglice, a izgleda posebno lijepo s jednostavnim ukrasima od drva, slame i suhih naranči.',
-    pros: ['dobro drži iglice', 'neobičan, prirodan izgled', 'otporan'], cons: ['manje klasičan oblik', 'teže kićenje sitnim ukrasima'] },
-  { slug: 'bijeli-bor', name: 'Bijeli bor', gen: 'bijelog bora', latin: 'Pinus sylvestris', img: 'pines', price: 89, hold: '4 tjedna', needles: 'kraće, plavkastozelene', scent: 'svjež, borov', combo: false,
-    short: 'Bor s plavkastozelenim iglicama i odličnom trajnošću u toplom prostoru.',
-    body: 'Bijeli ili obični bor ima kraće plavkastozelene iglice i narančastu koru na gornjem dijelu debla. U nekim zemljama je najprodavanije božićno drvce jer iglice drži i kad se osuši. Svjež borov miris ispunjava prostor, a grane su dovoljno čvrste za lampice i lakše ukrase.',
-    pros: ['izvrsna trajnost', 'svjež borov miris'], cons: ['nepravilniji oblik'] },
-  { slug: 'fraser-jela', name: 'Fraser jela', gen: 'Fraser jele', latin: 'Abies fraseri', img: 'closeLights', price: 134, hold: '4–5 tjedana', needles: 'kratke, mekane, srebrnaste odozdo', scent: 'svjež, citrusni', combo: false,
-    short: 'Kompaktna jela s ugodnim mirisom i iglicama koje dugo ostaju na granama.',
-    body: 'Fraser jela potječe iz planina na istoku SAD-a i vrlo je cijenjena kao božićno drvce zbog kompaktnog, uskog oblika, ugodnog mirisa i dobre trajnosti. Iglice su kratke i mekane, a grane podignute prema gore, pa lako nose ukrase.',
-    pros: ['kompaktan oblik', 'ugodan miris', 'dobra trajnost'], cons: ['ograničena ponuda'] },
-  { slug: 'nobilis-jela', name: 'Nobilis jela', gen: 'Nobilis jele', latin: 'Abies procera', img: 'redWhite', price: 157, hold: '5–6 tjedana', needles: 'plavkastozelene, mekane', scent: 'blag', combo: false,
-    short: 'Premium jela plavkaste boje s jasnim etažama grana – za ljubitelje dizajna.',
-    body: 'Nobilis ili plemenita jela ima plavkastozelene iglice i grane raspoređene u izraženim etažama s razmakom, idealnim za viseće ukrase. Među najtrajnijim je vrstama, a njezine grane često se koriste i za vijence.',
-    pros: ['vrlo dugo traje', 'jasni razmaci za ukrase', 'elegantna boja'], cons: ['viša cijena'] },
-  { slug: 'bor-u-tegli', name: 'Bor u tegli', gen: 'bora u tegli', latin: 'Picea / Abies u posudi', img: 'farm', price: 80, hold: 'cijelu sezonu – živo stablo', needles: 'ovisno o vrsti', scent: 'prirodan', combo: true,
+  { slug: 'bor-u-tegli', name: 'Bor u tegli', gen: 'bora u tegli', latin: 'Picea / Abies u posudi', img: 'farm', offers: [{ size: null, label: 'Obična smreka u tegli', price: 42 }, { size: null, label: 'Srebrna smreka u tegli', price: 52.5 }, { size: null, label: 'Nordmann jela u tegli', price: 63 }], hold: 'cijelu sezonu – živo stablo', needles: 'ovisno o vrsti', scent: 'prirodan', combo: true,
     short: 'Živo drvce s korijenom u posudi koje nakon blagdana možete posaditi u vrt.',
-    body: 'Bor u tegli (najčešće smreka, omorika ili Nordmann) uzgojen je u posudi i ima živ korijenov sustav. U stanu ga držite što kraće – idealno 7 do 10 dana – na najhladnijem mjestu i umjereno zalijevajte. Nakon blagdana postupno ga privikavajte na vanjsku temperaturu (nekoliko dana na balkonu ili u garaži), a zatim ga posadite u vrt kada tlo nije smrznuto. Tako božićno drvce ostaje s vama godinama.',
+    body: 'Bor u tegli (obična smreka, srebrna smreka ili Nordmann jela) uzgojen je u posudi i ima živ korijenov sustav. U stanu ga držite što kraće – idealno 7 do 10 dana – na najhladnijem mjestu i umjereno zalijevajte. Nakon blagdana postupno ga privikavajte na vanjsku temperaturu (nekoliko dana na balkonu ili u garaži), a zatim ga posadite u vrt kada tlo nije smrznuto. Tako božićno drvce ostaje s vama godinama.',
     pros: ['ekološki izbor', 'možete ga posaditi', 'bez otpada nakon blagdana'], cons: ['kraći boravak u toplom stanu', 'teži zbog zemlje'] },
 ];
 
 export const SIZES = [
-  { slug: '100-125-cm', label: '100–125 cm', mult: 0.6, ceil: 'bilo koji strop', use: 'stolove, komode, balkone i dječje sobe', stand: 'mali stalak za deblo do 8 cm', water: 'oko 0,5 l' },
-  { slug: '125-150-cm', label: '125–150 cm', mult: 0.8, ceil: 'stropove od 2,2 m', use: 'manje stanove i garsonijere', stand: 'stalak za deblo do 10 cm', water: 'oko 0,7 l' },
-  { slug: '150-175-cm', label: '150–175 cm', mult: 1, ceil: 'stropove od 2,4 m', use: 'većinu stanova u zgradama', stand: 'stalak za deblo do 12 cm', water: 'oko 1 l' },
-  { slug: '175-200-cm', label: '175–200 cm', mult: 1.3, ceil: 'stropove od 2,5 m', use: 'prostranije dnevne boravke', stand: 'stalak za deblo do 12 cm s rezervoarom', water: '1–1,5 l' },
-  { slug: '200-250-cm', label: '200–250 cm', mult: 1.75, ceil: 'stropove od 2,8 m', use: 'kuće i stanove s visokim stropovima', stand: 'čvrsti stalak za deblo do 15 cm', water: '1,5–2 l' },
-  { slug: '250-300-cm', label: '250–300 cm', mult: 2.6, ceil: 'stropove od 3,2 m', use: 'galerije, predvorja, urede i kuće s otvorenim stropom', stand: 'profesionalni stalak s vijcima', water: '2–3 l' },
+  { slug: '150-200-cm', label: '150–200 cm', ceil: 'stropove od 2,4 m', use: 'većinu stanova u zgradama', stand: 'stalak za deblo do 12 cm', water: '1–1,5 l' },
+  { slug: '200-250-cm', label: '200–250 cm', ceil: 'stropove od 2,8 m', use: 'kuće i stanove s visokim stropovima', stand: 'čvrsti stalak za deblo do 15 cm', water: '1,5–2 l' },
+  { slug: '250-300-cm', label: '250–300 cm', ceil: 'stropove od 3,2 m', use: 'galerije, predvorja, urede i kuće s otvorenim stropom', stand: 'profesionalni stalak s vijcima', water: '2–3 l' },
 ];
 
-export const priceFor = (t, s) => Math.round(t.price * s.mult);
+export const eur = p => (Number.isInteger(p) ? String(p) : p.toFixed(2).replace('.', ',')) + ' €';
+export const low = t => Math.min(...t.offers.map(o => o.price));
+export const high = t => Math.max(...t.offers.map(o => o.price));
+export const offerName = (t, o) => t.slug === 'bor-u-tegli' ? o.label : o.size ? `${t.name} ${o.label}` : t.name;
+export const fromPrice = t => (t.offers.length > 1 ? 'od ' : '') + eur(low(t));
+export const priceText = t => t.offers.length === 1 ? eur(t.offers[0].price) : t.offers.map(o => `${o.label} ${eur(o.price)}`).join(', ');
