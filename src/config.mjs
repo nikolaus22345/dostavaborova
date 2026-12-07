@@ -12,7 +12,7 @@ export const SITE = {
   postal: '10360',
   saleStart: '15. prosinca',
   season: 'od 15. prosinca do 24. prosinca',
-  hours: 'Pon–ned 8:00–20:00',
+  hours: 'svaki dan 8:00–22:00, 24.12. do 14:00',
   year: 2026,
 };
 
