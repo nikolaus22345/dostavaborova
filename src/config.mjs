@@ -6,7 +6,7 @@ export const SITE = {
   phone: '+385 97 601 9558',
   phoneHref: '+385976019558',
   whatsapp: '385976019558',
-  email: 'narudzbe@dostavaborova.com.hr', // TODO
+  email: '', // javni e-mail (prazno = ne prikazuje se); narudžbe idu na ORDER_EMAIL u Vercelu
   street: 'Sesvetska cesta 34', // prodajno mjesto
   city: 'Zagreb',
   postal: '10360',

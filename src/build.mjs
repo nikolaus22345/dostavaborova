@@ -64,7 +64,7 @@ footer{background:#0b2a17;color:#d1fae5;padding:36px 0;font-size:15px;margin-top
 .sticky{position:fixed;bottom:12px;right:12px;z-index:20}@media(min-width:860px){.sticky{display:none}}
 .note{font-size:14px;color:var(--m)}`;
 
-const JS = `document.addEventListener('change',function(e){if(e.target.matches('.hsel')){e.target.closest('.card').querySelector('[data-p]').textContent=e.target.value}});document.addEventListener('submit',function(e){var f=e.target;if(!f.matches('.order'))return;e.preventDefault();var d=new FormData(f),m='Narudžba bora%0A';d.forEach(function(v,k){if(v)m+=encodeURIComponent(k+': '+v)+'%0A'});var via=d.get('Kontakt')||'WhatsApp';if(via==='E-mail'){location.href='mailto:${SITE.email}?subject=Narud%C5%BEba%20bora&body='+m}else{location.href='https://wa.me/${SITE.whatsapp}?text='+m}});`;
+const JS = `document.addEventListener('change',function(e){if(e.target.matches('.hsel')){e.target.closest('.card').querySelector('[data-p]').textContent=e.target.value}});document.addEventListener('submit',function(e){var f=e.target;if(!f.matches('.order'))return;e.preventDefault();var d={};new FormData(f).forEach(function(v,k){d[k]=v});d.Stranica=location.pathname;var b=f.querySelector('button'),st=f.querySelector('.st');b.disabled=true;b.textContent='Šaljem…';fetch('/api/narudzba',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(d)}).then(function(r){return r.json()}).then(function(j){if(j.ok){f.innerHTML='<h3>Hvala, narudžba je poslana! 🎄</h3><p>Javit ćemo vam se uskoro radi potvrde termina. Za hitne upite nazovite <a href=\"tel:${SITE.phoneHref}\">${SITE.phone}</a>.</p>'}else{throw 0}}).catch(function(){b.disabled=false;b.textContent='Pošalji narudžbu';st.innerHTML='Slanje nije uspjelo. Nazovite nas na <a href=\"tel:${SITE.phoneHref}\">${SITE.phone}</a> ili pišite na <a href=\"https://wa.me/${SITE.whatsapp}\">WhatsApp</a>.'})});`;
 
 function pic(key, alt, w = 800, h = 600, eager = false) {
   return `<img src="${img(key, w)}" srcset="${img(key, 480)} 480w, ${img(key, w)} ${w}w" sizes="(max-width:600px) 100vw, ${w}px" width="${w}" height="${h}" alt="${esc(alt)}"${eager ? ' fetchpriority="high"' : ' loading="lazy" decoding="async"'}>`;
@@ -73,7 +73,7 @@ function pic(key, alt, w = 800, h = 600, eager = false) {
 function orgSchema() {
   return {
     '@context': 'https://schema.org', '@type': 'LocalBusiness', '@id': SITE.domain + '/#business', name: SITE.name, url: SITE.domain + '/',
-    telephone: SITE.phone, email: SITE.email, image: img('hero', 1200), priceRange: '€€',
+    telephone: SITE.phone, ...(SITE.email ? { email: SITE.email } : {}), image: img('hero', 1200), priceRange: '€€',
     address: { '@type': 'PostalAddress', streetAddress: SITE.street, addressLocality: SITE.city, postalCode: SITE.postal, addressCountry: 'HR' },
     hasMap: MAPS,
     openingHoursSpecification: [{ '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'], opens: '08:00', closes: '20:00' }],
@@ -103,7 +103,7 @@ function layout({ url, title, desc, h1, lead, heroImg = 'hero', crumbs = [], bod
 <header><div class="w nav"><a class="logo" href="/" aria-label="Dostava Borova Zagreb – početna">${ICON}<span>Dostava<b>Borova</b><small>Zagreb · Sesvetska c. 34</small></span></a><input type="checkbox" id="mt" aria-hidden="true"><label class="mtb" for="mt" aria-label="Izbornik">☰</label><ul><li><a href="/vrste">Vrste borova</a></li><li><a href="/dostava-borova">Područja dostave</a></li><li><a href="/cijene">Cijene</a></li><li><a href="/odvoz-borova">Odvoz</a></li><li><a href="/savjeti">Savjeti</a></li><li><a href="/kontakt">Kontakt</a></li></ul><a class="btn" href="/narudzba">Naruči bor</a></div></header>
 <main><div class="hero">${pic(heroImg, h1, 1600, 900, true)}<div class="w"><h1>${esc(h1)}</h1>${lead ? `<p>${lead}</p>` : ''}<a class="btn" href="/narudzba">Naruči dostavu</a> <a class="btn o" href="tel:${SITE.phoneHref}">Nazovi ${SITE.phone}</a></div></div>
 ${bc}<div class="w">${INFO}</div>${body}${faqHtml}</main>
-<footer><div class="w fgrid"><div><strong>${SITE.name}</strong><p>Dostava svježih božićnih drvaca na kućnu adresu u Zagrebu, s naglaskom na istočni dio grada.</p><p>📞 <a href="tel:${SITE.phoneHref}">${SITE.phone}</a><br>✉️ <a href="mailto:${SITE.email}">${SITE.email}</a><br>${SITE.hours}</p></div>
+<footer><div class="w fgrid"><div><strong>${SITE.name}</strong><p>Dostava svježih božićnih drvaca na kućnu adresu u Zagrebu, s naglaskom na istočni dio grada.</p><p>📞 <a href="tel:${SITE.phoneHref}">${SITE.phone}</a>${SITE.email ? `<br>✉️ <a href="mailto:${SITE.email}">${SITE.email}</a>` : `<br>💬 <a href="https://wa.me/${SITE.whatsapp}">WhatsApp</a>`}<br>${SITE.hours}</p></div>
 <div><strong>Vrste</strong><ul>${TYPES.map(t => `<li><a href="/vrste/${t.slug}">${t.name}</a></li>`).join('')}</ul></div>
 <div><strong>Gradske četvrti</strong><ul>${DISTRICTS.map(d => `<li><a href="/gradske-cetvrti/${d.slug}">${d.name}</a></li>`).join('')}</ul></div>
 <div><strong>Informacije</strong><ul><li><a href="/cijene">Cijene i dostava</a></li><li><a href="/bor-u-tegli">Bor u tegli</a></li><li><a href="/odvoz-borova">Odvoz bora</a></li><li><a href="/za-tvrtke">Za tvrtke</a></li><li><a href="/cesta-pitanja">Česta pitanja</a></li><li><a href="/o-nama">O nama</a></li><li><a href="/pravila-privatnosti">Privatnost</a></li><li><a href="/zasluge-za-fotografije">Fotografije</a></li></ul></div></div>
@@ -126,10 +126,11 @@ function orderForm(prefLoc = '', prefType = '') {
 <label for="f1">Drvce</label><select id="f1" name="Drvce">${TYPES.map(t => t.offers.map((o, i) => `<option${t.slug === prefType && i === 0 ? ' selected' : ''}>${offerName(t, o)} – ${eur(o.price)}</option>`).join('')).join('')}</select>
 <label for="f3">Kvart / adresa</label><input id="f3" name="Adresa" required value="${esc(prefLoc)}" placeholder="Ulica i kućni broj, kvart">
 <label for="f4">Željeni datum dostave</label><input id="f4" name="Datum" type="date">
-<label for="f5">Ime i telefon</label><input id="f5" name="Kontakt osoba" required placeholder="Ime, broj mobitela">
+<label for="f5">Ime i telefon</label><input id="f5" name="Ime i telefon" required placeholder="Ime, broj mobitela" autocomplete="tel">
 <label for="f6">Dodaci</label><select id="f6" name="Dodaci"><option value="">bez dodataka</option><option>stalak</option><option>stalak + postavljanje</option><option>odvoz nakon blagdana</option><option>stalak + odvoz</option></select>
-<label for="f7">Pošalji putem</label><select id="f7" name="Kontakt"><option>WhatsApp</option><option>E-mail</option></select>
-<p><button class="btn" type="submit">Pošalji narudžbu</button></p><p class="note">Plaćanje gotovinom ili karticom pri dostavi. Potvrdu termina šaljemo u roku od sat vremena.</p></form>`;
+<label for="f7">Napomena</label><textarea id="f7" name="Napomena" rows="2" placeholder="Kat, lift, željeno vrijeme…"></textarea>
+<input type="text" name="web" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
+<p><button class="btn" type="submit">Pošalji narudžbu</button></p><p class="st note" role="status"></p><p class="note">Plaćanje gotovinom ili karticom pri dostavi. Potvrdu termina šaljemo u roku od sat vremena.</p></form>`;
 }
 
 const howItWorks = `<section><div class="w"><h2>Kako funkcionira dostava</h2><div class="steps"><div><h3>Odaberite drvce</h3><p>Vrsta i visina – ili nam samo recite visinu stropa.</p></div><div><h3>Odaberite termin</h3><p>Dostava u terminu koji vama odgovara, i vikendom.</p></div><div><h3>Unosimo do stana</h3><p>Svježi rez, mreža i unos do vrata, bez doplate do 4. kata.</p></div><div><h3>Odvoz nakon blagdana</h3><p>Po želji odnesemo drvce kad blagdani prođu.</p></div></div></div></section>`;
@@ -142,7 +143,7 @@ layout({
   url: '/', title: 'Dostava borova Zagreb – božićna drvca na kućnu adresu',
   desc: `Svježa božićna drvca s dostavom na adresu u Zagrebu: Nordmann jelka, obična i srebrna smreka te bor u tegli. Istočni Zagreb (Dubrava, Sesvete, Peščenica, Maksimir) isti dan. Od ${minPrice} €.`,
   h1: 'Dostava borova u Zagrebu – svježe božićno drvce do vaših vrata',
-  lead: 'Nordmann jelke, jele, smreke i borovi u tegli s plantaža, dostavljeni i uneseni u stan. U istočnom Zagrebu dostava isti dan.',
+  lead: 'Nordmann jelke, obične i srebrne smreke te borovi u tegli – dostavljeni i uneseni u stan bilo gdje u Gradu Zagrebu.',
   body: `<section><div class="w"><h2>Kako želite svoje drvce?</h2><div class="grid">
 <div class="card">${pic('car', 'Dostava božićnog drvca vozilom', 480, 360)}<div class="p"><h3>Dostava na adresu</h3><p>Dostavljamo po cijelom Zagrebu, a najbrže u Dubravu, Sesvete, Peščenicu i Maksimir.</p><a href="/dostava-borova">Područja dostave →</a></div></div>
 <div class="card">${pic('farm', 'Bor u tegli s plantaže', 480, 360)}<div class="p"><h3>Bor u tegli</h3><p>Živo drvce s korijenom koje nakon blagdana posadite u vrt.</p><a href="/bor-u-tegli">Više o boru u tegli →</a></div></div>
@@ -347,12 +348,12 @@ simple('/cesta-pitanja', 'Česta pitanja o dostavi borova – Zagreb', 'Odgovori
 simple('/o-nama', 'O nama – Dostava Borova Zagreb', 'Lokalna dostava svježih božićnih drvaca iz istočnog Zagreba. Saznajte kako biramo drvca, kako dostavljamo i zašto nam kupci vjeruju.', 'O nama',
   `<p>Mi smo mala lokalna ekipa iz istočnog Zagreba koja svakog prosinca pomaže obiteljima da bez stresa dođu do lijepog, svježeg drvca. Drvca biramo izravno s plantaža, čuvamo ih na hladnom i dostavljamo vlastitim vozilima.</p><p>Fokus nam je na Dubravi, Sesvetama, Peščenici i Maksimiru, ali rado dolazimo u cijeli Zagreb.</p>`, { heroImg: 'family' });
 simple('/kontakt', 'Kontakt – Dostava Borova Zagreb', `Kontaktirajte nas za narudžbu božićnog drvca: telefon ${SITE.phone}, WhatsApp ili e-mail. ${SITE.hours}.`, 'Kontakt',
-  `<p>📞 <a href="tel:${SITE.phoneHref}">${SITE.phone}</a><br>💬 <a href="https://wa.me/${SITE.whatsapp}">WhatsApp</a><br>✉️ <a href="mailto:${SITE.email}">${SITE.email}</a><br>🕗 ${SITE.hours}<br>📍 Prodajno mjesto: <a href="${MAPS}" rel="nofollow noopener" target="_blank">${SITE.street}, ${SITE.postal} ${SITE.city}</a><br>🗓 Prodaja kreće ${SITE.saleStart}.<br>🚚 Dostava samo na području Grada Zagreba.</p>`);
+  `<p>📞 <a href="tel:${SITE.phoneHref}">${SITE.phone}</a><br>💬 <a href="https://wa.me/${SITE.whatsapp}">WhatsApp</a>${SITE.email ? `<br>✉️ <a href="mailto:${SITE.email}">${SITE.email}</a>` : ''}<br>🕗 ${SITE.hours}<br>📍 Prodajno mjesto: <a href="${MAPS}" rel="nofollow noopener" target="_blank">${SITE.street}, ${SITE.postal} ${SITE.city}</a><br>🗓 Prodaja kreće ${SITE.saleStart}.<br>🚚 Dostava samo na području Grada Zagreba.</p>`);
 simple('/narudzba', 'Naruči bor online – dostava u Zagrebu', 'Naručite božićno drvce online u nekoliko klikova: odaberite vrstu, visinu i termin dostave na adresu u Zagrebu. Plaćanje pri dostavi.', 'Naruči božićno drvce', '<p>Ispunite obrazac i poslat ćemo vam potvrdu termina. Možete nas i nazvati ili nam pisati na WhatsApp.</p>' + priceTable(TYPES.filter(t => t.combo)));
 simple('/zasluge-za-fotografije', 'Fotografije – izvori i licence', 'Izvori fotografija korištenih na stranici Dostava Borova Zagreb. Sve fotografije koriste se pod Pexels licencom.', 'Zasluge za fotografije',
   `<p>Fotografije na ovoj stranici preuzete su s Pexelsa i koriste se u skladu s <a href="https://www.pexels.com/license/" rel="nofollow">Pexels licencom</a>.</p><ul>${CREDITS.map(([n, u]) => `<li><a href="${u}" rel="nofollow">${n}</a></li>`).join('')}</ul>`);
 simple('/pravila-privatnosti', 'Pravila privatnosti – Dostava Borova', 'Kako postupamo s osobnim podacima koje nam pošaljete pri narudžbi božićnog drvca: svrha, rok čuvanja i vaša prava prema GDPR-u.', 'Pravila privatnosti',
-  `<p>Podatke iz narudžbe (ime, adresa, telefon) koristimo isključivo za dostavu i kontakt u vezi s narudžbom. Ne dijelimo ih s trećima osim kada je to potrebno za izvršenje dostave ili zakonom propisano. Podatke čuvamo do kraja sezone, a račune koliko propisuje zakon. Možete zatražiti uvid, ispravak ili brisanje podataka putem e-maila ${SITE.email}.</p><p>Stranica ne koristi kolačiće za praćenje.</p>`);
+  `<p>Podatke iz narudžbe (ime, adresa, telefon) koristimo isključivo za dostavu i kontakt u vezi s narudžbom. Ne dijelimo ih s trećima osim kada je to potrebno za izvršenje dostave ili zakonom propisano. Podatke čuvamo do kraja sezone, a račune koliko propisuje zakon. Možete zatražiti uvid, ispravak ili brisanje podataka pozivom ili porukom na ${SITE.phone}.</p><p>Stranica ne koristi kolačiće za praćenje.</p>`);
 
 // ---------- 404, sitemap, robots, ostalo ----------
 fs.writeFileSync(path.join(OUT, '404.html'), `<!doctype html><html lang="hr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Stranica nije pronađena</title><meta name="robots" content="noindex"><style>${CSS}</style></head><body><div class="w" style="padding:80px 18px"><h1>Ups, ova stranica ne postoji</h1><p><a class="btn" href="/">Na početnu</a> <a class="btn g" href="/dostava-borova">Područja dostave</a></p></div></body></html>`);
