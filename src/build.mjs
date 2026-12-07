@@ -18,6 +18,7 @@ const COMBO_TYPES = [...TYPES.filter(t => t.combo).map(t => t.slug), 'odvoz-bora
 const COMBO_DISTRICTS = new Set(['gornja-dubrava', 'donja-dubrava', 'sesvete', 'pescenica-zitnjak', 'maksimir', 'trnje', 'novi-zagreb-istok', 'novi-zagreb-zapad', 'donji-grad', 'gornji-grad-medvescak', 'podsljeme']);
 const clip = (s, n) => s.length <= n ? s : s.slice(0, n - 1).replace(/\s+\S*$/, '') + '…';
 
+const ICON = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#14532d"/><polygon fill="#86efac" points="32,11 19,27 26,27 15,41 23,41 12,54 52,54 41,41 49,41 38,27 45,27"/><rect x="29" y="54" width="6" height="5" fill="#a16207"/><polygon fill="#fbbf24" points="32,4 34.4,9.2 40,9.6 35.7,13.2 37,18.6 32,15.6 27,18.6 28.3,13.2 24,9.6 29.6,9.2"/><circle cx="27" cy="36" r="2" fill="#dc2626"/><circle cx="37" cy="46" r="2" fill="#dc2626"/><circle cx="35" cy="24" r="1.8" fill="#dc2626"/></svg>`;
 const CSS = `.two>*,.grid>*{min-width:0}:root{--g:#14532d;--g2:#166534;--r:#b91c1c;--bg:#fbfaf7;--t:#1f2937;--m:#6b7280;--c:#fff;--b:#e5e7eb}
 *{box-sizing:border-box}body{margin:0;font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--t);background:var(--bg)}
 a{color:var(--g2)}img{max-width:100%;height:auto;display:block}
@@ -25,7 +26,9 @@ a{color:var(--g2)}img{max-width:100%;height:auto;display:block}
 .top{background:var(--r);color:#fff;text-align:center;font-size:14px;padding:6px 10px}
 header{background:#fff;border-bottom:1px solid var(--b);position:sticky;top:0;z-index:9}
 .nav{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:64px}
-.logo{font-weight:800;font-size:20px;color:var(--g);text-decoration:none}.logo span{color:var(--r)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;color:var(--g);text-decoration:none;line-height:1.05}.logo svg{width:42px;height:42px;flex:none}.logo b{color:var(--r)}.logo small{display:block;font-size:11px;font-weight:600;color:var(--m);letter-spacing:.04em;text-transform:uppercase}
+.info{background:#fff7ed;border:2px solid #fdba74;border-radius:12px;padding:14px 18px;margin:14px 0 4px;font-size:16px}.info strong{color:#9a3412}
+.hsel{width:100%;padding:9px;border:1px solid #cbd5e1;border-radius:8px;font-size:16px;margin:4px 0 10px;background:#fff}
 .nav ul{display:flex;gap:18px;list-style:none;margin:0;padding:0}.nav ul a{text-decoration:none;color:var(--t);font-weight:500}
 #mt{display:none}.mtb{display:none;cursor:pointer;font-size:26px;line-height:1;padding:6px 10px;border:1px solid var(--b);border-radius:8px;user-select:none}
 .tw{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 0 12px}.tw table{min-width:520px}
@@ -61,7 +64,7 @@ footer{background:#0b2a17;color:#d1fae5;padding:36px 0;font-size:15px;margin-top
 .sticky{position:fixed;bottom:12px;right:12px;z-index:20}@media(min-width:860px){.sticky{display:none}}
 .note{font-size:14px;color:var(--m)}`;
 
-const JS = `document.addEventListener('submit',function(e){var f=e.target;if(!f.matches('.order'))return;e.preventDefault();var d=new FormData(f),m='Narudžba bora%0A';d.forEach(function(v,k){if(v)m+=encodeURIComponent(k+': '+v)+'%0A'});var via=d.get('Kontakt')||'WhatsApp';if(via==='E-mail'){location.href='mailto:${SITE.email}?subject=Narud%C5%BEba%20bora&body='+m}else{location.href='https://wa.me/${SITE.whatsapp}?text='+m}});`;
+const JS = `document.addEventListener('change',function(e){if(e.target.matches('.hsel')){e.target.closest('.card').querySelector('[data-p]').textContent=e.target.value}});document.addEventListener('submit',function(e){var f=e.target;if(!f.matches('.order'))return;e.preventDefault();var d=new FormData(f),m='Narudžba bora%0A';d.forEach(function(v,k){if(v)m+=encodeURIComponent(k+': '+v)+'%0A'});var via=d.get('Kontakt')||'WhatsApp';if(via==='E-mail'){location.href='mailto:${SITE.email}?subject=Narud%C5%BEba%20bora&body='+m}else{location.href='https://wa.me/${SITE.whatsapp}?text='+m}});`;
 
 function pic(key, alt, w = 800, h = 600, eager = false) {
   return `<img src="${img(key, w)}" srcset="${img(key, 480)} 480w, ${img(key, w)} ${w}w" sizes="(max-width:600px) 100vw, ${w}px" width="${w}" height="${h}" alt="${esc(alt)}"${eager ? ' fetchpriority="high"' : ' loading="lazy" decoding="async"'}>`;
@@ -71,12 +74,15 @@ function orgSchema() {
   return {
     '@context': 'https://schema.org', '@type': 'LocalBusiness', '@id': SITE.domain + '/#business', name: SITE.name, url: SITE.domain + '/',
     telephone: SITE.phone, email: SITE.email, image: img('hero', 1200), priceRange: '€€',
-    address: { '@type': 'PostalAddress', addressLocality: SITE.city, postalCode: SITE.postal, addressCountry: 'HR' },
-    geo: { '@type': 'GeoCoordinates', latitude: SITE.lat, longitude: SITE.lng },
+    address: { '@type': 'PostalAddress', streetAddress: SITE.street, addressLocality: SITE.city, postalCode: SITE.postal, addressCountry: 'HR' },
+    hasMap: MAPS,
     openingHoursSpecification: [{ '@type': 'OpeningHoursSpecification', dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'], opens: '08:00', closes: '20:00' }],
     areaServed: DISTRICTS.map(d => ({ '@type': 'Place', name: d.name })),
   };
 }
+
+const MAPS = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(SITE.street + ', Zagreb');
+const INFO = `<div class="info">📍 <strong>Prodajno mjesto:</strong> <a href="${MAPS}" rel="nofollow noopener" target="_blank">${SITE.street}, Zagreb (Sesvete)</a> · <strong>Prodaja kreće ${SITE.saleStart}.</strong> · 🚚 Dostava je moguća <strong>samo na području Grada Zagreba</strong>. Drvce možete preuzeti i sami na prodajnom mjestu.</div>`;
 
 function layout({ url, title, desc, h1, lead, heroImg = 'hero', crumbs = [], body, schema = [], faq = [] }) {
   if (title.length > 60) title = clip(title, 60);
@@ -91,12 +97,12 @@ function layout({ url, title, desc, h1, lead, heroImg = 'hero', crumbs = [], bod
 <title>${esc(title)}</title><meta name="description" content="${esc(desc)}"><link rel="canonical" href="${canon}">
 <meta name="robots" content="index,follow,max-image-preview:large"><meta name="theme-color" content="#14532d">
 <meta property="og:type" content="website"><meta property="og:locale" content="hr_HR"><meta property="og:site_name" content="${SITE.name}"><meta property="og:title" content="${esc(title)}"><meta property="og:description" content="${esc(desc)}"><meta property="og:url" content="${canon}"><meta property="og:image" content="${img(heroImg, 1200)}">
-<meta name="twitter:card" content="summary_large_image"><link rel="preconnect" href="https://images.pexels.com"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<meta name="twitter:card" content="summary_large_image"><link rel="preconnect" href="https://images.pexels.com"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/favicon-48.png" sizes="48x48" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><meta name="theme-color" content="#14532d">
 <style>${CSS}</style><script type="application/ld+json">${JSON.stringify(ld.length === 1 ? ld[0] : ld)}</script></head><body>
-<div class="top">🎄 Sezona ${SITE.year}: dostava svježih borova ${SITE.season} · istočni Zagreb isti dan</div>
-<header><div class="w nav"><a class="logo" href="/">Dostava<span>Borova</span>.hr</a><input type="checkbox" id="mt" aria-hidden="true"><label class="mtb" for="mt" aria-label="Izbornik">☰</label><ul><li><a href="/vrste">Vrste borova</a></li><li><a href="/dostava-borova">Područja dostave</a></li><li><a href="/cijene">Cijene</a></li><li><a href="/odvoz-borova">Odvoz</a></li><li><a href="/savjeti">Savjeti</a></li><li><a href="/kontakt">Kontakt</a></li></ul><a class="btn" href="/narudzba">Naruči bor</a></div></header>
+<div class="top">🎄 Prodaja kreće ${SITE.saleStart} · prodajno mjesto ${SITE.street}, Zagreb · dostava samo na području Grada Zagreba</div>
+<header><div class="w nav"><a class="logo" href="/" aria-label="Dostava Borova Zagreb – početna">${ICON}<span>Dostava<b>Borova</b><small>Zagreb · Sesvetska c. 34</small></span></a><input type="checkbox" id="mt" aria-hidden="true"><label class="mtb" for="mt" aria-label="Izbornik">☰</label><ul><li><a href="/vrste">Vrste borova</a></li><li><a href="/dostava-borova">Područja dostave</a></li><li><a href="/cijene">Cijene</a></li><li><a href="/odvoz-borova">Odvoz</a></li><li><a href="/savjeti">Savjeti</a></li><li><a href="/kontakt">Kontakt</a></li></ul><a class="btn" href="/narudzba">Naruči bor</a></div></header>
 <main><div class="hero">${pic(heroImg, h1, 1600, 900, true)}<div class="w"><h1>${esc(h1)}</h1>${lead ? `<p>${lead}</p>` : ''}<a class="btn" href="/narudzba">Naruči dostavu</a> <a class="btn o" href="tel:${SITE.phoneHref}">Nazovi ${SITE.phone}</a></div></div>
-${bc}${body}${faqHtml}</main>
+${bc}<div class="w">${INFO}</div>${body}${faqHtml}</main>
 <footer><div class="w fgrid"><div><strong>${SITE.name}</strong><p>Dostava svježih božićnih drvaca na kućnu adresu u Zagrebu, s naglaskom na istočni dio grada.</p><p>📞 <a href="tel:${SITE.phoneHref}">${SITE.phone}</a><br>✉️ <a href="mailto:${SITE.email}">${SITE.email}</a><br>${SITE.hours}</p></div>
 <div><strong>Vrste</strong><ul>${TYPES.map(t => `<li><a href="/vrste/${t.slug}">${t.name}</a></li>`).join('')}</ul></div>
 <div><strong>Gradske četvrti</strong><ul>${DISTRICTS.map(d => `<li><a href="/gradske-cetvrti/${d.slug}">${d.name}</a></li>`).join('')}</ul></div>
@@ -128,9 +134,7 @@ function orderForm(prefLoc = '', prefType = '') {
 
 const howItWorks = `<section><div class="w"><h2>Kako funkcionira dostava</h2><div class="steps"><div><h3>Odaberite drvce</h3><p>Vrsta i visina – ili nam samo recite visinu stropa.</p></div><div><h3>Odaberite termin</h3><p>Dostava u terminu koji vama odgovara, i vikendom.</p></div><div><h3>Unosimo do stana</h3><p>Svježi rez, mreža i unos do vrata, bez doplate do 4. kata.</p></div><div><h3>Odvoz nakon blagdana</h3><p>Po želji odnesemo drvce kad blagdani prođu.</p></div></div></div></section>`;
 
-const OFFER_IMG = { 'bor-u-tegli': ['farm', 'blueBranch', 'nordmann'] };
-const offerCards = () => `<div class="grid">${TYPES.flatMap(t => t.offers.map((o, i) => { const im = (OFFER_IMG[t.slug] || [])[i] || t.img; const href = o.size ? `/vrste/${t.slug}/${o.size}` : `/vrste/${t.slug}`; return `<div class="card">${pic(im, offerName(t, o), 480, 360)}<div class="p"><h3><a href="${href}">${offerName(t, o)}</a></h3><p class="price">${eur(o.price)}</p><p><a class="btn" href="/narudzba">Naruči</a></p></div></div>`; })).join('')}</div>`;
-const typeCards = (list = TYPES, locSlug = null) => `<div class="grid">${list.map(t => `<div class="card">${pic(t.img, t.name + ' – ' + t.latin, 480, 360)}<div class="p"><h3><a href="${locSlug && t.combo ? `/dostava-borova/${locSlug}/${t.slug}` : `/vrste/${t.slug}`}">${t.name}</a></h3><p>${t.short}</p><p class="price">${fromPrice(t)}</p></div></div>`).join('')}</div>`;
+const typeCards = (list = TYPES, locSlug = null) => `<div class="grid">${list.map(t => { const first = t.offers.find(o => o.price != null); return `<div class="card">${pic(t.img, t.name + ' – ' + t.latin, 480, 360)}<div class="p"><h3><a href="${locSlug && t.combo ? `/dostava-borova/${locSlug}/${t.slug}` : `/vrste/${t.slug}`}">${t.name}</a></h3><p class="price" data-p>${eur(first.price)}</p>${t.offers.length > 1 ? `<select class="hsel" aria-label="${t.slug === 'bor-u-tegli' ? 'Odaberite drvce' : 'Odaberite visinu'}">${t.offers.map(o => `<option value="${eur(o.price)}">${o.label} – ${eur(o.price)}</option>`).join('')}</select>` : `<p class="note">${t.offers[0].label}</p>`}<p>${t.short}</p><a class="btn" href="/narudzba">Naruči</a></div></div>`; }).join('')}</div>`;
 
 // ---------- Početna ----------
 const eastDistricts = DISTRICTS.filter(d => d.zone === 1);
@@ -143,7 +147,7 @@ layout({
 <div class="card">${pic('car', 'Dostava božićnog drvca vozilom', 480, 360)}<div class="p"><h3>Dostava na adresu</h3><p>Dostavljamo po cijelom Zagrebu, a najbrže u Dubravu, Sesvete, Peščenicu i Maksimir.</p><a href="/dostava-borova">Područja dostave →</a></div></div>
 <div class="card">${pic('farm', 'Bor u tegli s plantaže', 480, 360)}<div class="p"><h3>Bor u tegli</h3><p>Živo drvce s korijenom koje nakon blagdana posadite u vrt.</p><a href="/bor-u-tegli">Više o boru u tegli →</a></div></div>
 <div class="card">${pic('warehouse', 'Velika božićna drvca za tvrtke', 480, 360)}<div class="p"><h3>Velika stabla i tvrtke</h3><p>Stabla do 3 m za urede, trgovine i hotele, s postavljanjem i kićenjem.</p><a href="/za-tvrtke">Ponuda za tvrtke →</a></div></div></div></div></section>
-<section><div class="w"><h2>Naša ponuda božićnih drvaca ${SITE.year}.</h2>${offerCards()}</div></section>
+<section><div class="w"><h2>Naša ponuda božićnih drvaca ${SITE.year}.</h2>${typeCards()}</div></section>
 ${howItWorks}
 <section><div class="w two"><div><h2>Dostava borova u istočnom Zagrebu</h2><p>Naše skladište je u istočnom dijelu grada, pa su nam Dubrava, Sesvete, Peščenica – Žitnjak i Maksimir doslovno susjedstvo. Narudžbe zaprimljene do podneva ovdje dostavljamo isti dan, a dostava je besplatna uz narudžbu iznad 50 €.</p>
 ${eastDistricts.map(d => `<h3><a href="/gradske-cetvrti/${d.slug}">${d.name}</a></h3><p>${LOCATIONS.filter(l => l.district === d.slug).slice(0, 12).map(l => `<a class="pill" href="/dostava-borova/${l.slug}">${l.name}</a>`).join('')}</p>`).join('')}
@@ -151,7 +155,8 @@ ${eastDistricts.map(d => `<h3><a href="/gradske-cetvrti/${d.slug}">${d.name}</a>
 <section><div class="w"><h2>Cijene božićnih drvaca ${SITE.year}.</h2>${priceTable(TYPES.slice(0, 6))}<p><a href="/cijene">Sve cijene i uvjeti dostave →</a></p></div></section>
 <section><div class="w"><h2>Savjeti za božićno drvce</h2><div class="grid">${GUIDES.slice(0, 4).map(g => `<div class="card">${pic(g.img, g.h1, 480, 360)}<div class="p"><h3><a href="/savjeti/${g.slug}">${g.h1}</a></h3><p>${clip(g.desc, 120)}</p></div></div>`).join('')}</div></div></section>`,
   faq: [
-    ['Koliko košta dostava bora u Zagrebu?', `U istočnom Zagrebu (Dubrava, Sesvete, Peščenica – Žitnjak, Maksimir) dostava je ${ZONES[1].feeNote}. Za ostatak Zagreba dostava je ${ZONES[2].feeNote}, a za okolicu ${ZONES[3].feeNote}.`],
+    ['Koliko košta dostava bora u Zagrebu?', `U istočnom Zagrebu (Dubrava, Sesvete, Peščenica – Žitnjak, Maksimir) dostava je ${ZONES[1].feeNote}. Za ostatak Zagreba dostava je ${ZONES[2].feeNote}. Dostavljamo samo na području Grada Zagreba.`],
+    ['Gdje je prodajno mjesto i kada počinje prodaja?', `Prodajno mjesto je na adresi ${SITE.street} u Zagrebu (Sesvete). Prodaja kreće ${SITE.saleStart}.`],
     ['Mogu li dobiti bor isti dan?', 'Da – u istočnom Zagrebu za narudžbe zaprimljene do 12 sati, a u ostatku grada najčešće također, ovisno o rasporedu ruta.'],
     ['Unosite li bor u stan?', 'Da, drvce unosimo do vrata stana. Do 4. kata bez lifta unos je bez doplate.'],
     ['Koje drvce najdulje traje?', 'Nordmann jelka uz redovito zalijevanje drži iglice 4 do 6 tjedana.'],
@@ -162,7 +167,7 @@ ${eastDistricts.map(d => `<h3><a href="/gradske-cetvrti/${d.slug}">${d.name}</a>
 // ---------- Hub: dostava borova ----------
 layout({
   url: '/dostava-borova', title: 'Područja dostave borova – svi kvartovi Zagreba',
-  desc: `Popis svih ${LOCATIONS.length} kvartova i naselja u Zagrebu i okolici u koje dostavljamo božićna drvca. Istočni Zagreb isti dan, ostatak grada sljedeći dan.`,
+  desc: `Popis svih ${LOCATIONS.length} kvartova i naselja u Gradu Zagrebu u koje dostavljamo božićna drvca. Istočni Zagreb isti dan, ostatak grada sljedeći dan.`,
   h1: 'Područja dostave božićnih drvaca', lead: 'Odaberite svoj kvart i provjerite termin i cijenu dostave.',
   crumbs: [['Područja dostave', '/dostava-borova']],
   body: `<section><div class="w">${DISTRICTS.map(d => `<h2><a href="/gradske-cetvrti/${d.slug}">${d.name}</a> <small class="note">${ZONES[d.zone].name}</small></h2><p>${LOCATIONS.filter(l => l.district === d.slug).map(l => `<a class="pill" href="/dostava-borova/${l.slug}">${l.name}</a>`).join('')}</p>`).join('')}</div></section>`,
@@ -174,7 +179,7 @@ for (const d of DISTRICTS) {
   const z = ZONES[d.zone];
   layout({
     url: `/gradske-cetvrti/${d.slug}`, title: `Dostava borova ${d.name} – božićna drvca`,
-    desc: `Dostava božićnih drvaca ${loc(d.name)}: ${locs.slice(0, 4).map(l => l.name).join(', ')} i okolica. ${z.when[0].toUpperCase() + z.when.slice(1)}. Nordmann, jela, smreka i bor u tegli.`,
+    desc: `Dostava božićnih drvaca ${loc(d.name)}: ${locs.slice(0, 4).map(l => l.name).join(', ')} i okolica. ${z.when[0].toUpperCase() + z.when.slice(1)}. Nordmann jelka, smreka, srebrna smreka i bor u tegli.`,
     h1: `Dostava borova – ${d.name}`, lead: `${z.name}: ${z.when}.`, heroImg: pick(['hero', 'lights', 'fireplace', 'redWhite', 'silver'], hash(d.slug)),
     crumbs: [['Područja dostave', '/dostava-borova'], [d.name, `/gradske-cetvrti/${d.slug}`]],
     body: `<section><div class="w two"><div><h2>Božićna drvca ${loc(d.name)}</h2><p>${d.text}</p><p><strong>Savjet:</strong> ${d.tip}</p>
@@ -257,7 +262,7 @@ ${howItWorks}
       desc: `${t.name} s dostavom ${loc(l.name)}: ${t.short.replace(/\.$/, '')}. ${fromPrice(t)[0].toUpperCase() + fromPrice(t).slice(1)}, ${z.when}.`,
       h1: `${t.name} – dostava ${loc(l.name)}`, lead: t.short, heroImg: t.img,
       crumbs: [['Područja dostave', '/dostava-borova'], [l.name, `/dostava-borova/${l.slug}`], [t.name, `/dostava-borova/${l.slug}/${t.slug}`]],
-      schema: [{ '@context': 'https://schema.org', '@type': 'Product', name: `${t.name} (${t.latin})`, description: t.short, image: img(t.img, 1200), brand: { '@type': 'Brand', name: SITE.name }, offers: { '@type': 'AggregateOffer', priceCurrency: 'EUR', lowPrice: low(t), highPrice: high(t), offerCount: t.offers.length, availability: 'https://schema.org/InStock', areaServed: l.name } }],
+      schema: [{ '@context': 'https://schema.org', '@type': 'Product', name: `${t.name} (${t.latin})`, description: t.short, image: img(t.img, 1200), brand: { '@type': 'Brand', name: SITE.name }, offers: { '@type': 'AggregateOffer', priceCurrency: 'EUR', lowPrice: low(t), highPrice: high(t), offerCount: t.offers.filter(o => o.price != null).length, availability: 'https://schema.org/InStock', areaServed: l.name } }],
       body: `<section><div class="w two"><div><h2>${t.name} ${loc(l.name)}</h2><p>${t.body}</p>
 <div class="tw"><table><tr><th>Latinski naziv</th><td>${t.latin}</td></tr><tr><th>Trajnost u stanu</th><td>${t.hold}</td></tr><tr><th>Iglice</th><td>${t.needles}</td></tr><tr><th>Miris</th><td>${t.scent}</td></tr></table></div>
 <h2>Cijene ${t.gen} s dostavom za ${l.name}</h2><div class="tw"><table><thead><tr><th>Izvedba</th><th>Cijena</th></tr></thead><tbody>${t.offers.map(o => `<tr><td>${o.size ? `<a href="/vrste/${t.slug}/${o.size}">${offerName(t, o)}</a>` : offerName(t, o)}</td><td><strong>${eur(o.price)}</strong></td></tr>`).join('')}</tbody></table></div>
@@ -282,7 +287,7 @@ for (const t of TYPES) {
     url: `/vrste/${t.slug}`, title: `${t.name} – cijena i dostava u Zagrebu`,
     desc: `${t.name} (${t.latin}): ${t.short.replace(/\.$/, '')}. Cijena ${fromPrice(t)}, dostava na adresu u Zagrebu.`,
     h1: `${t.name} s dostavom u Zagrebu`, lead: t.short, heroImg: t.img, crumbs: [['Vrste borova', '/vrste'], [t.name, `/vrste/${t.slug}`]],
-    schema: [{ '@context': 'https://schema.org', '@type': 'Product', name: `${t.name} (${t.latin})`, description: t.short, image: img(t.img, 1200), brand: { '@type': 'Brand', name: SITE.name }, offers: { '@type': 'AggregateOffer', priceCurrency: 'EUR', lowPrice: low(t), highPrice: high(t), offerCount: t.offers.length, availability: 'https://schema.org/InStock' } }],
+    schema: [{ '@context': 'https://schema.org', '@type': 'Product', name: `${t.name} (${t.latin})`, description: t.short, image: img(t.img, 1200), brand: { '@type': 'Brand', name: SITE.name }, offers: { '@type': 'AggregateOffer', priceCurrency: 'EUR', lowPrice: low(t), highPrice: high(t), offerCount: t.offers.filter(o => o.price != null).length, availability: 'https://schema.org/InStock' } }],
     body: `<section><div class="w two"><div><h2>O vrsti</h2><p>${t.body}</p><div class="tw"><table><tr><th>Latinski naziv</th><td>${t.latin}</td></tr><tr><th>Trajnost</th><td>${t.hold}</td></tr><tr><th>Iglice</th><td>${t.needles}</td></tr><tr><th>Miris</th><td>${t.scent}</td></tr></table></div>
 <h2>Prednosti i nedostaci</h2><ul>${t.pros.map(p => `<li>✔ ${p}</li>`).join('')}${t.cons.map(p => `<li>✖ ${p}</li>`).join('')}</ul>
 <h2>Cijene</h2><div class="tw"><table><thead><tr><th>Izvedba</th><th>Cijena</th></tr></thead><tbody>${t.offers.map(o => `<tr><td>${o.size ? `<a href="/vrste/${t.slug}/${o.size}">${offerName(t, o)}</a>` : offerName(t, o)}</td><td><strong>${eur(o.price)}</strong></td></tr>`).join('')}</tbody></table></div>
@@ -334,14 +339,15 @@ const allFaq = [
   ['Dostavljate li vikendom?', 'Da, tijekom sezone dostavljamo svaki dan, uključujući subote i nedjelje.'],
   ['Što ako drvce ne odgovara?', 'Ako drvce pri dostavi nije onakvo kakvo ste očekivali, zamijenit ćemo ga bez dodatnih troškova.'],
   ['Jesu li borovi svježi?', 'Drvca dobivamo s plantaža tijekom cijele sezone i čuvamo ih na hladnom, a rez obnavljamo neposredno prije dostave.'],
-  ['Dostavljate li izvan Zagreba?', 'Da, u istočnu okolicu (Dugo Selo, Rugvica, Brckovljani, Vrbovec), a po dogovoru i u Veliku Goricu, Samobor i Zaprešić.'],
+  ['Dostavljate li izvan Zagreba?', `Ne, dostava je moguća samo na području Grada Zagreba. Drvce možete preuzeti i sami na prodajnom mjestu, ${SITE.street}.`],
+  ['Kada počinje prodaja?', `Prodaja na prodajnom mjestu ${SITE.street} i dostava kreću ${SITE.saleStart}.`],
   ['Kako platiti?', 'Gotovinom ili karticom pri dostavi; tvrtke i virmanski.'],
 ];
 simple('/cesta-pitanja', 'Česta pitanja o dostavi borova – Zagreb', 'Odgovori na najčešća pitanja o dostavi božićnih drvaca u Zagrebu: rokovi, cijene, plaćanje, svježina drvca, odvoz i zamjena.', 'Česta pitanja', '<p>Ne nalazite odgovor? <a href="/kontakt">Kontaktirajte nas</a>.</p>', { faq: allFaq });
 simple('/o-nama', 'O nama – Dostava Borova Zagreb', 'Lokalna dostava svježih božićnih drvaca iz istočnog Zagreba. Saznajte kako biramo drvca, kako dostavljamo i zašto nam kupci vjeruju.', 'O nama',
   `<p>Mi smo mala lokalna ekipa iz istočnog Zagreba koja svakog prosinca pomaže obiteljima da bez stresa dođu do lijepog, svježeg drvca. Drvca biramo izravno s plantaža, čuvamo ih na hladnom i dostavljamo vlastitim vozilima.</p><p>Fokus nam je na Dubravi, Sesvetama, Peščenici i Maksimiru, ali rado dolazimo u cijeli Zagreb.</p>`, { heroImg: 'family' });
 simple('/kontakt', 'Kontakt – Dostava Borova Zagreb', `Kontaktirajte nas za narudžbu božićnog drvca: telefon ${SITE.phone}, WhatsApp ili e-mail. ${SITE.hours}.`, 'Kontakt',
-  `<p>📞 <a href="tel:${SITE.phoneHref}">${SITE.phone}</a><br>💬 <a href="https://wa.me/${SITE.whatsapp}">WhatsApp</a><br>✉️ <a href="mailto:${SITE.email}">${SITE.email}</a><br>🕗 ${SITE.hours}<br>📍 ${SITE.street}, ${SITE.postal} ${SITE.city}</p>`);
+  `<p>📞 <a href="tel:${SITE.phoneHref}">${SITE.phone}</a><br>💬 <a href="https://wa.me/${SITE.whatsapp}">WhatsApp</a><br>✉️ <a href="mailto:${SITE.email}">${SITE.email}</a><br>🕗 ${SITE.hours}<br>📍 Prodajno mjesto: <a href="${MAPS}" rel="nofollow noopener" target="_blank">${SITE.street}, ${SITE.postal} ${SITE.city}</a><br>🗓 Prodaja kreće ${SITE.saleStart}.<br>🚚 Dostava samo na području Grada Zagreba.</p>`);
 simple('/narudzba', 'Naruči bor online – dostava u Zagrebu', 'Naručite božićno drvce online u nekoliko klikova: odaberite vrstu, visinu i termin dostave na adresu u Zagrebu. Plaćanje pri dostavi.', 'Naruči božićno drvce', '<p>Ispunite obrazac i poslat ćemo vam potvrdu termina. Možete nas i nazvati ili nam pisati na WhatsApp.</p>' + priceTable(TYPES.filter(t => t.combo)));
 simple('/zasluge-za-fotografije', 'Fotografije – izvori i licence', 'Izvori fotografija korištenih na stranici Dostava Borova Zagreb. Sve fotografije koriste se pod Pexels licencom.', 'Zasluge za fotografije',
   `<p>Fotografije na ovoj stranici preuzete su s Pexelsa i koriste se u skladu s <a href="https://www.pexels.com/license/" rel="nofollow">Pexels licencom</a>.</p><ul>${CREDITS.map(([n, u]) => `<li><a href="${u}" rel="nofollow">${n}</a></li>`).join('')}</ul>`);
@@ -356,7 +362,9 @@ for (let i = 0; i < pages.length; i += 500) chunks.push(pages.slice(i, i + 500))
 chunks.forEach((ch, i) => fs.writeFileSync(path.join(OUT, `sitemap-${i + 1}.xml`), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${ch.map(u => `<url><loc>${SITE.domain}${u === '/' ? '/' : u}</loc><lastmod>${today}</lastmod><priority>${u === '/' ? '1.0' : u.split('/').length <= 3 ? '0.8' : '0.6'}</priority></url>`).join('\n')}\n</urlset>\n`));
 fs.writeFileSync(path.join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${chunks.map((_, i) => `<sitemap><loc>${SITE.domain}/sitemap-${i + 1}.xml</loc><lastmod>${today}</lastmod></sitemap>`).join('\n')}\n</sitemapindex>\n`);
 fs.writeFileSync(path.join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITE.domain}/sitemap.xml\n`);
-fs.writeFileSync(path.join(OUT, 'favicon.svg'), `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><path fill="#14532d" d="M32 4 12 34h10L8 52h48L42 34h10z"/><rect x="28" y="52" width="8" height="10" fill="#7c2d12"/></svg>`);
+fs.writeFileSync(path.join(OUT, 'favicon.svg'), ICON);
+fs.writeFileSync(path.join(OUT, 'site.webmanifest'), JSON.stringify({ name: SITE.name, short_name: SITE.shortName, icons: [{ src: '/icon-192.png', sizes: '192x192', type: 'image/png' }, { src: '/icon-512.png', sizes: '512x512', type: 'image/png' }], theme_color: '#14532d', background_color: '#ffffff', display: 'standalone', start_url: '/' }));
+fs.cpSync(path.join(path.dirname(new URL(import.meta.url).pathname), '..', 'public'), OUT, { recursive: true });
 const KEY = 'b7d4c1e9a2f84d6c9e3b5a7f1c2d8e40';
 fs.writeFileSync(path.join(OUT, `${KEY}.txt`), KEY);
 fs.writeFileSync(path.join(OUT, 'urls.txt'), pages.map(u => SITE.domain + (u === '/' ? '/' : u)).join('\n'));

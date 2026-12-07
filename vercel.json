@@ -49,6 +49,16 @@
       "source": "/dostava-borova/:loc/:t(obicna-jela|omorika|crni-bor|bijeli-bor|fraser-jela|nobilis-jela)",
       "destination": "/dostava-borova/:loc",
       "permanent": true
+    },
+    {
+      "source": "/gradske-cetvrti/zagrebacka-zupanija",
+      "destination": "/dostava-borova",
+      "permanent": true
+    },
+    {
+      "source": "/dostava-borova/:l(dugo-selo|rugvica|brckovljani|sveta-helena|vrbovec|sveti-ivan-zelina|velika-gorica|samobor|zapresic|sveta-nedelja|ivanic-grad|bozjakovina|prozorje|ostrna|oborovo|hruscica|lukavec|klostar-ivanic|bedenica|stupnik)/:rest*",
+      "destination": "/dostava-borova",
+      "permanent": true
     }
   ]
 }

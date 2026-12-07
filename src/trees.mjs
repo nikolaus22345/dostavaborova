@@ -28,7 +28,7 @@ export const CREDITS = Object.entries(IMG).map(([k, id]) => [`Pexels fotografija
 
 // Vrste stabala u ponudi. offers: maloprodajne cijene (nabavna × 2,1).
 export const TYPES = [
-  { slug: 'nordmann-jelka', name: 'Nordmann jelka', gen: 'Nordmann jelke', latin: 'Abies nordmanniana', img: 'nordmann', offers: [{ size: '150-200-cm', label: '150–200 cm', price: 63 }, { size: '200-250-cm', label: '200–250 cm', price: 84 }, { size: '250-300-cm', label: '250–300 cm', price: 94.5 }], hold: '4–6 tjedana', needles: 'meke, tamnozelene, ne bodu', scent: 'blag', combo: true,
+  { slug: 'nordmann-jelka', name: 'Nordmann jelka', gen: 'Nordmann jelke', latin: 'Abies nordmanniana', img: 'nordmann', offers: [{ size: '150-200-cm', label: '1,5 m (150–200 cm)', price: 63 }, { size: '200-250-cm', label: '2 m (200–250 cm)', price: 84 }, { size: '250-300-cm', label: '2,5 m (250–300 cm)', price: 94.5 }, { size: null, label: '3 m', price: null }, { size: null, label: '4 m', price: null }, { size: null, label: '5 m', price: null }], hold: '4–6 tjedana', needles: 'meke, tamnozelene, ne bodu', scent: 'blag', combo: true,
     short: 'Najprodavanije božićno drvce u Europi: guste, meke iglice koje se ne osipaju tjednima.',
     body: 'Nordmann jelka (kavkaska jela) potječe s Kavkaza, a danas se za božićno tržište uzgaja na plantažama diljem Europe. Iglice su plosnate, sjajne i tamnozelene, s dva svijetla pruga s donje strane. Ne bodu, pa je odličan izbor za obitelji s malom djecom i kućnim ljubimcima. Grane su čvrste i razmaknute u etažama, pa lijepo nose i teže staklene ukrase. Uz redovito zalijevanje Nordmann ostaje svjež i do šest tjedana, zbog čega ga mnogi kupuju već početkom prosinca.',
     pros: ['iglice gotovo ne opadaju', 'mekane iglice, sigurne za djecu', 'simetričan, pun oblik', 'čvrste grane za teške ukrase'], cons: ['blaži miris od smreke', 'skuplji od smreke'] },
@@ -52,9 +52,11 @@ export const SIZES = [
   { slug: '250-300-cm', label: '250–300 cm', ceil: 'stropove od 3,2 m', use: 'galerije, predvorja, urede i kuće s otvorenim stropom', stand: 'profesionalni stalak s vijcima', water: '2–3 l' },
 ];
 
-export const eur = p => (Number.isInteger(p) ? String(p) : p.toFixed(2).replace('.', ',')) + ' €';
-export const low = t => Math.min(...t.offers.map(o => o.price));
-export const high = t => Math.max(...t.offers.map(o => o.price));
+export const eur = p => p == null ? 'cijena na upit' : (Number.isInteger(p) ? String(p) : p.toFixed(2).replace('.', ',')) + ' €';
+const priced = t => t.offers.filter(o => o.price != null);
+export const low = t => Math.min(...priced(t).map(o => o.price));
+export const high = t => Math.max(...priced(t).map(o => o.price));
 export const offerName = (t, o) => t.slug === 'bor-u-tegli' ? o.label : o.size ? `${t.name} ${o.label}` : t.name;
-export const fromPrice = t => (t.offers.length > 1 ? 'od ' : '') + eur(low(t));
+export const fromPrice = t => (priced(t).length > 1 || priced(t).length < t.offers.length ? 'od ' : '') + eur(low(t));
 export const priceText = t => t.offers.length === 1 ? eur(t.offers[0].price) : t.offers.map(o => `${o.label} ${eur(o.price)}`).join(', ');
+export const hasPrice = o => o.price != null;

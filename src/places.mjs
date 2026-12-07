@@ -1,5 +1,5 @@
 // Gradske četvrti i kvartovi. zone: 1 = istok (fokus), 2 = ostatak grada, 3 = okolica.
-export const DISTRICTS = [
+const ALL_DISTRICTS = [
   { slug: 'gornja-dubrava', name: 'Gornja Dubrava', zone: 1, adj: ['donja-dubrava', 'sesvete', 'maksimir', 'podsljeme'],
     text: 'Gornja Dubrava proteže se od Avenije Dubrava prema obroncima Medvednice. U nižem dijelu prevladavaju stambene zgrade uz Aveniju i Ulicu Grge Novaka, a prema Granešini, Čučerju i Novoselcu obiteljske kuće s dvorištima. Zato u Gornjoj Dubravi dostavljamo podjednako stabla za stanove (150–180 cm) i veća stabla za kuće (do 3 m). Do većine adresa stižemo za manje od 15 minuta od našeg skladišta.',
     tip: 'Na brdovitim ulicama prema Čučerju i Granešinskim Novakima zimi zna biti poledice, pa za te adrese preporučujemo jutarnji termin dostave.' },
@@ -56,9 +56,11 @@ export const DISTRICTS = [
     tip: 'Za okolicu dostave slažemo u rute, pa naručite barem dan ranije.' },
 ];
 // popravak teksta Podsused – Vrapče
-DISTRICTS.find(d => d.slug === 'podsused-vrapce').text = 'Podsused – Vrapče obuhvaća Vrapče, Gornje Vrapče, Podsused, Dubravicu, Gornje Stupnike i naselja prema Samoboru. Dominiraju kuće s dvorištima, pa je ovdje najviše narudžbi većih stabala i borova u tegli.';
+ALL_DISTRICTS.find(d => d.slug === 'podsused-vrapce').text = 'Podsused – Vrapče obuhvaća Vrapče, Gornje Vrapče, Podsused, Dubravicu, Gornje Stupnike i naselja prema Samoboru. Dominiraju kuće s dvorištima, pa je ovdje najviše narudžbi većih stabala i borova u tegli.';
 
 // [naziv, četvrt, napomena (opcionalno), poštanski broj]
+export const DISTRICTS = ALL_DISTRICTS.filter(d => d.zone !== 3).map(d => ({ ...d, adj: d.adj.filter(a => a !== 'zagrebacka-zupanija') }));
+
 const L = [
   // Gornja Dubrava
   ['Dubrava', 'gornja-dubrava', 'Središte Dubrave oko Avenije Dubrava i tržnice Dubrava najprometnije je mjesto u istočnom Zagrebu, a nama je to praktički kućni prag – ovdje najčešće dostavljamo isti dan.', '10040'],
@@ -315,7 +317,7 @@ export function slugify(s) {
     .replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 }
 
-export const LOCATIONS = L.map(([name, district, note, postal]) => ({ name, slug: slugify(name), district, note, postal }));
+export const LOCATIONS = L.filter(([, district]) => district !== 'zagrebacka-zupanija').map(([name, district, note, postal]) => ({ name, slug: slugify(name), district, note, postal }));
 
 // lokativ ("u Dubravi") — jednostavna pravila uz iznimke
 const LOC_EXC = {

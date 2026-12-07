@@ -51,7 +51,7 @@ export const GUIDES = [
   { slug: 'kada-kupiti-bor', title: 'Kada kupiti bor za Božić? Najbolji termin', h1: 'Kada je najbolje vrijeme za kupnju bora', img: 'family',
     desc: 'Kada kupiti božićno drvce da bude svježe do blagdana? Termini za Nordmann jelku, jelu, smreku i bor u tegli te savjeti za rezervaciju.',
     html: `<p>Termin ovisi o vrsti drvca i o tome kada ga želite okititi.</p>
-<ul><li><strong>Nordmann jelka:</strong> već od 1. prosinca.</li><li><strong>Srebrna smreka:</strong> od 10. prosinca.</li><li><strong>Smreka:</strong> od 18. prosinca.</li><li><strong>Bor u tegli:</strong> par dana prije Badnjaka.</li></ul>
+<p>Prodaja na našem prodajnom mjestu (Sesvetska cesta 34) i dostava kreću 15. prosinca.</p><ul><li><strong>Nordmann jelka i srebrna smreka:</strong> odmah od 15. prosinca.</li><li><strong>Smreka:</strong> od 18. prosinca.</li><li><strong>Bor u tegli:</strong> par dana prije Badnjaka.</li></ul>
 <h2>Rezervirajte termin dostave</h2><p>Zadnji tjedan pred Božić najtraženiji je, pa termin dostave rezervirajte ranije. <a href="/narudzba">Naručite online</a>.</p>` },
   { slug: 'bor-i-kucni-ljubimci', title: 'Božićno drvce, psi i mačke: savjeti za siguran dom', h1: 'Božićno drvce i kućni ljubimci', img: 'closeLights',
     desc: 'Kako postaviti božićno drvce sigurno za pse i mačke: odabir vrste, stabilan stalak, lampice i ukrasi. Praktični savjeti za vlasnike ljubimaca.',
