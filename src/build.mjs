@@ -18,22 +18,31 @@ const COMBO_TYPES = [...TYPES.filter(t => t.combo).map(t => t.slug), 'odvoz-bora
 const COMBO_DISTRICTS = new Set(['gornja-dubrava', 'donja-dubrava', 'sesvete', 'pescenica-zitnjak', 'maksimir', 'trnje', 'novi-zagreb-istok']);
 const clip = (s, n) => s.length <= n ? s : s.slice(0, n - 1).replace(/\s+\S*$/, '') + '…';
 
-const CSS = `:root{--g:#14532d;--g2:#166534;--r:#b91c1c;--bg:#fbfaf7;--t:#1f2937;--m:#6b7280;--c:#fff;--b:#e5e7eb}
+const CSS = `.two>*,.grid>*{min-width:0}:root{--g:#14532d;--g2:#166534;--r:#b91c1c;--bg:#fbfaf7;--t:#1f2937;--m:#6b7280;--c:#fff;--b:#e5e7eb}
 *{box-sizing:border-box}body{margin:0;font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--t);background:var(--bg)}
 a{color:var(--g2)}img{max-width:100%;height:auto;display:block}
-.w{max-width:1120px;margin:0 auto;padding:0 18px}
+.w{max-width:1120px;margin:0 auto;padding:0 18px}html,body{overflow-x:hidden}p,li,td,h1,h2,h3{overflow-wrap:break-word}
 .top{background:var(--r);color:#fff;text-align:center;font-size:14px;padding:6px 10px}
 header{background:#fff;border-bottom:1px solid var(--b);position:sticky;top:0;z-index:9}
 .nav{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:64px}
 .logo{font-weight:800;font-size:20px;color:var(--g);text-decoration:none}.logo span{color:var(--r)}
-.nav ul{display:flex;gap:18px;list-style:none;margin:0;padding:0;flex-wrap:wrap}.nav ul a{text-decoration:none;color:var(--t);font-weight:500}
+.nav ul{display:flex;gap:18px;list-style:none;margin:0;padding:0}.nav ul a{text-decoration:none;color:var(--t);font-weight:500}
+#mt{display:none}.mtb{display:none;cursor:pointer;font-size:26px;line-height:1;padding:6px 10px;border:1px solid var(--b);border-radius:8px;user-select:none}
+.tw{overflow-x:auto;-webkit-overflow-scrolling:touch;margin:0 0 12px}.tw table{min-width:520px}
+@media(max-width:959px){.nav{flex-wrap:wrap;min-height:56px;padding-top:6px;padding-bottom:6px}.mtb{display:block;order:2}.nav .btn{order:1;margin-left:auto;padding:9px 14px;font-size:15px}
+.nav ul{order:3;display:none;flex-direction:column;gap:0;width:100%;padding:6px 0 10px}.nav ul li{border-top:1px solid var(--b)}.nav ul a{display:block;padding:12px 4px;font-size:17px}#mt:checked~ul{display:flex}}
+@media(max-width:600px){.logo{font-size:18px}.top{font-size:13px}.hero .w{padding:44px 18px 40px}.hero p{font-size:17px}.hero .btn{display:block;text-align:center;margin:0 0 10px}
+section{padding:28px 0}h2{font-size:23px}.box{padding:16px}.grid{grid-template-columns:1fr 1fr;gap:12px}.card .p{padding:12px}.price{font-size:18px}
+td,th{padding:6px 8px;font-size:15px}.cols{columns:1}footer{padding:28px 0}.sticky{left:12px;right:12px;text-align:center;bottom:10px}body{padding-bottom:64px}}
+@media(max-width:380px){.grid{grid-template-columns:1fr}}
+@media(min-width:860px){body{padding-bottom:0}}
 .btn{display:inline-block;background:var(--r);color:#fff!important;padding:12px 20px;border-radius:8px;text-decoration:none;font-weight:700;border:0;cursor:pointer;font-size:16px}
 .btn.g{background:var(--g)}.btn.o{background:#fff;color:var(--g)!important;border:2px solid var(--g)}
 .hero{position:relative;color:#fff;background:#0b2a17}
 .hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.55}
 .hero .w{position:relative;padding:72px 18px 64px}.hero h1{font-size:clamp(28px,5vw,48px);line-height:1.15;margin:0 0 12px;max-width:760px}
 .hero p{font-size:19px;max-width:640px;margin:0 0 22px}
-.bc{font-size:14px;color:var(--m);padding:12px 0}.bc a{color:var(--m)}
+.bc{font-size:14px;color:var(--m);padding:12px 18px}.bc a{color:var(--m)}
 section{padding:40px 0}h2{font-size:28px;line-height:1.25;color:var(--g);margin:0 0 14px}h3{margin:0 0 6px}
 .grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
 .card{background:var(--c);border:1px solid var(--b);border-radius:12px;overflow:hidden}.card .p{padding:16px}
@@ -45,7 +54,7 @@ section{padding:40px 0}h2{font-size:28px;line-height:1.25;color:var(--g);margin:
 .pill{display:inline-block;background:#ecfdf5;color:var(--g);border-radius:99px;padding:4px 12px;margin:0 6px 8px 0;font-size:14px;text-decoration:none}
 table{border-collapse:collapse;width:100%;background:#fff}td,th{border:1px solid var(--b);padding:8px 10px;text-align:left}th{background:#f0fdf4}
 details{background:#fff;border:1px solid var(--b);border-radius:10px;padding:12px 16px;margin-bottom:10px}summary{font-weight:600;cursor:pointer}
-form label{display:block;font-weight:600;margin:10px 0 4px}form input,form select,form textarea{width:100%;padding:10px;border:1px solid #cbd5e1;border-radius:8px;font:inherit}
+form label{display:block;font-weight:600;margin:10px 0 4px}form input,form select,form textarea{width:100%;font-size:16px;padding:10px;border:1px solid #cbd5e1;border-radius:8px;font:inherit}
 .cols{columns:2 220px;margin:0;padding-left:18px}
 footer{background:#0b2a17;color:#d1fae5;padding:36px 0;font-size:15px;margin-top:40px}footer a{color:#d1fae5}
 .fgrid{display:grid;gap:22px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
@@ -85,7 +94,7 @@ function layout({ url, title, desc, h1, lead, heroImg = 'hero', crumbs = [], bod
 <meta name="twitter:card" content="summary_large_image"><link rel="preconnect" href="https://images.unsplash.com"><link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <style>${CSS}</style><script type="application/ld+json">${JSON.stringify(ld.length === 1 ? ld[0] : ld)}</script></head><body>
 <div class="top">🎄 Sezona ${SITE.year}: dostava svježih borova ${SITE.season} · istočni Zagreb isti dan</div>
-<header><div class="w nav"><a class="logo" href="/">Dostava<span>Borova</span>.hr</a><ul><li><a href="/vrste">Vrste borova</a></li><li><a href="/dostava-borova">Područja dostave</a></li><li><a href="/cijene">Cijene</a></li><li><a href="/odvoz-borova">Odvoz</a></li><li><a href="/savjeti">Savjeti</a></li><li><a href="/kontakt">Kontakt</a></li></ul><a class="btn" href="/narudzba">Naruči bor</a></div></header>
+<header><div class="w nav"><a class="logo" href="/">Dostava<span>Borova</span>.hr</a><input type="checkbox" id="mt" aria-hidden="true"><label class="mtb" for="mt" aria-label="Izbornik">☰</label><ul><li><a href="/vrste">Vrste borova</a></li><li><a href="/dostava-borova">Područja dostave</a></li><li><a href="/cijene">Cijene</a></li><li><a href="/odvoz-borova">Odvoz</a></li><li><a href="/savjeti">Savjeti</a></li><li><a href="/kontakt">Kontakt</a></li></ul><a class="btn" href="/narudzba">Naruči bor</a></div></header>
 <main><div class="hero">${pic(heroImg, h1, 1600, 900, true)}<div class="w"><h1>${esc(h1)}</h1>${lead ? `<p>${lead}</p>` : ''}<a class="btn" href="/narudzba">Naruči dostavu</a> <a class="btn o" href="tel:${SITE.phoneHref}">Nazovi ${SITE.phone}</a></div></div>
 ${bc}${body}${faqHtml}</main>
 <footer><div class="w fgrid"><div><strong>${SITE.name}</strong><p>Dostava svježih božićnih drvaca na kućnu adresu u Zagrebu, s naglaskom na istočni dio grada.</p><p>📞 <a href="tel:${SITE.phoneHref}">${SITE.phone}</a><br>✉️ <a href="mailto:${SITE.email}">${SITE.email}</a><br>${SITE.hours}</p></div>
@@ -104,7 +113,7 @@ function write(url, html) {
   fs.writeFileSync(file, html);
 }
 
-const priceTable = (types = TYPES) => `<table><thead><tr><th>Vrsta</th>${SIZES.slice(0, 5).map(s => `<th>${s.label}</th>`).join('')}</tr></thead><tbody>${types.map(t => `<tr><td><a href="/vrste/${t.slug}">${t.name}</a></td>${SIZES.slice(0, 5).map(s => `<td><a href="/vrste/${t.slug}/${s.slug}">${priceFor(t, s)} €</a></td>`).join('')}</tr>`).join('')}</tbody></table><p class="note">Okvirne cijene s PDV-om za sezonu ${SITE.year}; točnu cijenu potvrđujemo pri narudžbi.</p>`;
+const priceTable = (types = TYPES) => `<div class="tw"><table><thead><tr><th>Vrsta</th>${SIZES.slice(0, 5).map(s => `<th>${s.label}</th>`).join('')}</tr></thead><tbody>${types.map(t => `<tr><td><a href="/vrste/${t.slug}">${t.name}</a></td>${SIZES.slice(0, 5).map(s => `<td><a href="/vrste/${t.slug}/${s.slug}">${priceFor(t, s)} €</a></td>`).join('')}</tr>`).join('')}</tbody></table></div><p class="note">Okvirne cijene s PDV-om za sezonu ${SITE.year}; točnu cijenu potvrđujemo pri narudžbi.</p>`;
 
 function orderForm(prefLoc = '', prefType = '') {
   return `<form class="order box" id="narudzba"><h3>Brza narudžba</h3>
@@ -169,7 +178,7 @@ for (const d of DISTRICTS) {
     crumbs: [['Područja dostave', '/dostava-borova'], [d.name, `/gradske-cetvrti/${d.slug}`]],
     body: `<section><div class="w two"><div><h2>Božićna drvca ${loc(d.name)}</h2><p>${d.text}</p><p><strong>Savjet:</strong> ${d.tip}</p>
 <h2>Kvartovi i naselja</h2><ul class="cols">${locs.map(l => `<li><a href="/dostava-borova/${l.slug}">Dostava borova ${l.name}</a></li>`).join('')}</ul>
-<h2>Uvjeti dostave</h2><table><tr><th>Zona</th><td>${z.name}</td></tr><tr><th>Cijena dostave</th><td>${z.feeNote}</td></tr><tr><th>Rok</th><td>${z.when}</td></tr><tr><th>Termin</th><td>${z.window}</td></tr></table>
+<h2>Uvjeti dostave</h2><div class="tw"><table><tr><th>Zona</th><td>${z.name}</td></tr><tr><th>Cijena dostave</th><td>${z.feeNote}</td></tr><tr><th>Rok</th><td>${z.when}</td></tr><tr><th>Termin</th><td>${z.window}</td></tr></table></div>
 <h2>Susjedne četvrti</h2><p>${d.adj.map(a => `<a class="pill" href="/gradske-cetvrti/${a}">${D[a].name}</a>`).join('')}</p></div><div>${orderForm(d.name)}</div></div></section>
 <section><div class="w"><h2>Vrste i cijene</h2>${typeCards(TYPES.slice(0, 4))}</div></section>${howItWorks}`,
     faq: [[`Dostavljate li u sve dijelove četvrti ${d.name}?`, `Da, dostavljamo na sve adrese – ukupno ${locs.length} kvartova i naselja navedenih na ovoj stranici.`], [`Koliko košta dostava ${loc(d.name)}?`, `Dostava je ${z.feeNote}.`]],
@@ -206,7 +215,7 @@ for (const l of LOCATIONS) {
     crumbs: [['Područja dostave', '/dostava-borova'], [d.name, `/gradske-cetvrti/${d.slug}`], [l.name, `/dostava-borova/${l.slug}`]],
     schema: [{ '@context': 'https://schema.org', '@type': 'Service', serviceType: 'Dostava božićnih drvaca', name: `Dostava borova ${l.name}`, provider: { '@id': SITE.domain + '/#business' }, areaServed: { '@type': 'Place', name: `${l.name}, ${l.postal} ${d.zone === 3 ? l.name : 'Zagreb'}` }, offers: { '@type': 'AggregateOffer', priceCurrency: 'EUR', lowPrice: minPrice, highPrice: priceFor(T['nobilis-jela'], SIZES[5]) } }],
     body: `<section><div class="w two"><div><h2>Božićno drvce ${loc(l.name)}</h2><p>${intros[seed % intros.length](l, d)}</p>${l.note ? `<p>${l.note}</p>` : ''}<p>${d.text}</p>
-<h2>Dostava za ${l.name} (${l.postal})</h2><table><tr><th>Zona</th><td>${z.name}</td></tr><tr><th>Cijena dostave</th><td>${z.feeNote}</td></tr><tr><th>Kada stižemo</th><td>${z.when}</td></tr><tr><th>Termin</th><td>${z.window}</td></tr><tr><th>Unos u stan</th><td>uključen do 4. kata bez lifta</td></tr></table>
+<h2>Dostava za ${l.name} (${l.postal})</h2><div class="tw"><table><tr><th>Zona</th><td>${z.name}</td></tr><tr><th>Cijena dostave</th><td>${z.feeNote}</td></tr><tr><th>Kada stižemo</th><td>${z.when}</td></tr><tr><th>Termin</th><td>${z.window}</td></tr><tr><th>Unos u stan</th><td>uključen do 4. kata bez lifta</td></tr></table></div>
 <p><strong>Preporuka za ${l.name}:</strong> najčešće naručujemo ${rec[0]} – ${rec[1]}. ${d.tip}</p>
 ${hasCombo ? `<h2>Ponuda ${loc(l.name)}</h2><p>${COMBO_TYPES.map(c => `<a class="pill" href="/dostava-borova/${l.slug}/${c}">${c === 'odvoz-bora' ? 'Odvoz bora' : T[c].name} ${l.name}</a>`).join('')}</p>` : ''}
 <h2>Dostavljamo i u susjedne kvartove</h2><p>${near.map(n => `<a class="pill" href="/dostava-borova/${n.slug}">${n.name}</a>`).join('')}${adjLocs.map(n => `<a class="pill" href="/dostava-borova/${n.slug}">${n.name}</a>`).join('')}</p></div>
@@ -234,7 +243,7 @@ ${howItWorks}
         crumbs: [['Područja dostave', '/dostava-borova'], [l.name, `/dostava-borova/${l.slug}`], ['Odvoz bora', `/dostava-borova/${l.slug}/odvoz-bora`]],
         schema: [{ '@context': 'https://schema.org', '@type': 'Service', serviceType: 'Odvoz božićnih drvaca', name: `Odvoz bora ${l.name}`, provider: { '@id': SITE.domain + '/#business' }, areaServed: { '@type': 'Place', name: l.name } }],
         body: `<section><div class="w two"><div><h2>Kako izgleda odvoz bora ${loc(l.name)}</h2><p>Kad skinete ukrase i lampice, javite nam se ili termin rezervirajte već uz narudžbu drvca. Dolazimo ${z.when.includes('isti dan') ? 'u roku od 1–2 dana' : 'u dogovoreni dan'}, drvce stavljamo u veliku vreću još u stanu, iznosimo ga i odvozimo na kompostiranje.</p>
-<p>${l.note || d.text}</p><table><tr><th>Cijena odvoza</th><td>${d.zone === 1 ? '10 €' : d.zone === 2 ? '15 €' : 'od 20 €'} (drvce do 250 cm)</td></tr><tr><th>Termini</th><td>od 27. prosinca do kraja siječnja</td></tr><tr><th>Stalak</th><td>možemo odnijeti i stari stalak</td></tr></table>
+<p>${l.note || d.text}</p><div class="tw"><table><tr><th>Cijena odvoza</th><td>${d.zone === 1 ? '10 €' : d.zone === 2 ? '15 €' : 'od 20 €'} (drvce do 250 cm)</td></tr><tr><th>Termini</th><td>od 27. prosinca do kraja siječnja</td></tr><tr><th>Stalak</th><td>možemo odnijeti i stari stalak</td></tr></table></div>
 <h2>Odvoz u susjednim kvartovima</h2><p>${sib.map(n => `<a class="pill" href="/dostava-borova/${n.slug}/odvoz-bora">Odvoz bora ${n.name}</a>`).join('')}</p>
 <p><a href="/odvoz-i-recikliranje-bora">Više o recikliranju</a> · <a href="/dostava-borova/${l.slug}">Dostava borova ${l.name}</a></p></div><div>${orderForm(l.name)}</div></div></section>`.replace('/odvoz-i-recikliranje-bora', '/savjeti/odvoz-i-recikliranje-bora'),
         faq: [[`Koliko košta odvoz bora ${loc(l.name)}?`, `${d.zone === 1 ? '10 €' : '15 €'} za drvce do 250 cm, a za veća stabla po dogovoru.`], ['Moram li skinuti ukrase?', 'Da, molimo skinite ukrase, lampice i kuke; stalak možemo odnijeti zajedno s drvcem.']],
@@ -250,8 +259,8 @@ ${howItWorks}
       crumbs: [['Područja dostave', '/dostava-borova'], [l.name, `/dostava-borova/${l.slug}`], [t.name, `/dostava-borova/${l.slug}/${t.slug}`]],
       schema: [{ '@context': 'https://schema.org', '@type': 'Product', name: `${t.name} (${t.latin})`, description: t.short, image: img(t.img, 1200), brand: { '@type': 'Brand', name: SITE.name }, offers: { '@type': 'AggregateOffer', priceCurrency: 'EUR', lowPrice: priceFor(t, sizes[0]), highPrice: priceFor(t, sizes[sizes.length - 1]), offerCount: sizes.length, availability: 'https://schema.org/InStock', areaServed: l.name } }],
       body: `<section><div class="w two"><div><h2>${t.name} ${loc(l.name)}</h2><p>${t.body}</p>
-<table><tr><th>Latinski naziv</th><td>${t.latin}</td></tr><tr><th>Trajnost u stanu</th><td>${t.hold}</td></tr><tr><th>Iglice</th><td>${t.needles}</td></tr><tr><th>Miris</th><td>${t.scent}</td></tr></table>
-<h2>Cijene ${t.gen} s dostavom za ${l.name}</h2><table><thead><tr><th>Visina</th><th>Cijena</th><th>Pogodno za</th></tr></thead><tbody>${sizes.map(s => `<tr><td><a href="/vrste/${t.slug}/${s.slug}">${s.label}</a></td><td>${priceFor(t, s)} €</td><td>${s.use}</td></tr>`).join('')}</tbody></table>
+<div class="tw"><table><tr><th>Latinski naziv</th><td>${t.latin}</td></tr><tr><th>Trajnost u stanu</th><td>${t.hold}</td></tr><tr><th>Iglice</th><td>${t.needles}</td></tr><tr><th>Miris</th><td>${t.scent}</td></tr></table></div>
+<h2>Cijene ${t.gen} s dostavom za ${l.name}</h2><div class="tw"><table><thead><tr><th>Visina</th><th>Cijena</th><th>Pogodno za</th></tr></thead><tbody>${sizes.map(s => `<tr><td><a href="/vrste/${t.slug}/${s.slug}">${s.label}</a></td><td>${priceFor(t, s)} €</td><td>${s.use}</td></tr>`).join('')}</tbody></table></div>
 <p>Dostava: ${z.feeNote}; ${z.when}.</p>
 <h2>Prednosti</h2><ul>${t.pros.map(p => `<li>${p}</li>`).join('')}</ul>
 <h2>${t.name} u susjednim kvartovima</h2><p>${sib.map(n => `<a class="pill" href="/dostava-borova/${n.slug}/${t.slug}">${t.name} ${n.name}</a>`).join('')}</p>
@@ -266,7 +275,7 @@ layout({
   url: '/vrste', title: 'Vrste božićnih drvaca – Nordmann, jela, smreka, bor',
   desc: 'Usporedite vrste božićnih drvaca: Nordmann jelka, obična jela, smreka, omorika, srebrna smreka, borovi i bor u tegli. Cijene, trajnost i savjeti.',
   h1: 'Vrste božićnih drvaca', lead: 'Svaka vrsta ima svoje prednosti – od trajnosti Nordmanna do mirisa smreke.', crumbs: [['Vrste borova', '/vrste']],
-  body: `<section><div class="w">${typeCards()}</div></section><section><div class="w"><h2>Usporedba</h2><table><thead><tr><th>Vrsta</th><th>Trajnost</th><th>Iglice</th><th>Miris</th><th>Od</th></tr></thead><tbody>${TYPES.map(t => `<tr><td><a href="/vrste/${t.slug}">${t.name}</a></td><td>${t.hold}</td><td>${t.needles}</td><td>${t.scent}</td><td>${priceFor(t, SIZES[0])} €</td></tr>`).join('')}</tbody></table></div></section>`,
+  body: `<section><div class="w">${typeCards()}</div></section><section><div class="w"><h2>Usporedba</h2><div class="tw"><table><thead><tr><th>Vrsta</th><th>Trajnost</th><th>Iglice</th><th>Miris</th><th>Od</th></tr></thead><tbody>${TYPES.map(t => `<tr><td><a href="/vrste/${t.slug}">${t.name}</a></td><td>${t.hold}</td><td>${t.needles}</td><td>${t.scent}</td><td>${priceFor(t, SIZES[0])} €</td></tr>`).join('')}</tbody></table></div></div></section>`,
 });
 for (const t of TYPES) {
   const sizes = t.slug === 'bor-u-tegli' ? SIZES.slice(0, 4) : SIZES;
@@ -275,9 +284,9 @@ for (const t of TYPES) {
     desc: `${t.name} (${t.latin}): ${t.short.replace(/\.$/, '')}. Cijene od ${priceFor(t, sizes[0])} €, dostava na adresu u Zagrebu.`,
     h1: `${t.name} s dostavom u Zagrebu`, lead: t.short, heroImg: t.img, crumbs: [['Vrste borova', '/vrste'], [t.name, `/vrste/${t.slug}`]],
     schema: [{ '@context': 'https://schema.org', '@type': 'Product', name: `${t.name} (${t.latin})`, description: t.short, image: img(t.img, 1200), brand: { '@type': 'Brand', name: SITE.name }, offers: { '@type': 'AggregateOffer', priceCurrency: 'EUR', lowPrice: priceFor(t, sizes[0]), highPrice: priceFor(t, sizes[sizes.length - 1]), offerCount: sizes.length, availability: 'https://schema.org/InStock' } }],
-    body: `<section><div class="w two"><div><h2>O vrsti</h2><p>${t.body}</p><table><tr><th>Latinski naziv</th><td>${t.latin}</td></tr><tr><th>Trajnost</th><td>${t.hold}</td></tr><tr><th>Iglice</th><td>${t.needles}</td></tr><tr><th>Miris</th><td>${t.scent}</td></tr></table>
+    body: `<section><div class="w two"><div><h2>O vrsti</h2><p>${t.body}</p><div class="tw"><table><tr><th>Latinski naziv</th><td>${t.latin}</td></tr><tr><th>Trajnost</th><td>${t.hold}</td></tr><tr><th>Iglice</th><td>${t.needles}</td></tr><tr><th>Miris</th><td>${t.scent}</td></tr></table></div>
 <h2>Prednosti i nedostaci</h2><ul>${t.pros.map(p => `<li>✔ ${p}</li>`).join('')}${t.cons.map(p => `<li>✖ ${p}</li>`).join('')}</ul>
-<h2>Visine i cijene</h2><table><thead><tr><th>Visina</th><th>Cijena</th><th>Za</th></tr></thead><tbody>${sizes.map(s => `<tr><td><a href="/vrste/${t.slug}/${s.slug}">${t.name} ${s.label}</a></td><td>${priceFor(t, s)} €</td><td>${s.use}</td></tr>`).join('')}</tbody></table>
+<h2>Visine i cijene</h2><div class="tw"><table><thead><tr><th>Visina</th><th>Cijena</th><th>Za</th></tr></thead><tbody>${sizes.map(s => `<tr><td><a href="/vrste/${t.slug}/${s.slug}">${t.name} ${s.label}</a></td><td>${priceFor(t, s)} €</td><td>${s.use}</td></tr>`).join('')}</tbody></table></div>
 ${t.combo ? `<h2>${t.name} – dostava po kvartovima</h2><p>${LOCATIONS.filter(l => D[l.district].zone === 1).slice(0, 30).map(l => `<a class="pill" href="/dostava-borova/${l.slug}/${t.slug}">${l.name}</a>`).join('')}</p>` : ''}</div><div>${orderForm('', t.slug)}</div></div></section>`,
     faq: [[`Koliko košta ${t.name.toLowerCase()}?`, `Od ${priceFor(t, sizes[0])} € za ${sizes[0].label} do ${priceFor(t, sizes[sizes.length - 1])} € za ${sizes[sizes.length - 1].label}.`], [`Koliko traje ${t.name.toLowerCase()}?`, `${t.hold} uz redovito zalijevanje i dalje od radijatora.`]],
   });
@@ -290,7 +299,7 @@ ${t.combo ? `<h2>${t.name} – dostava po kvartovima</h2><p>${LOCATIONS.filter(l
       crumbs: [['Vrste borova', '/vrste'], [t.name, `/vrste/${t.slug}`], [s.label, `/vrste/${t.slug}/${s.slug}`]],
       schema: [{ '@context': 'https://schema.org', '@type': 'Product', name: `${t.name} ${s.label}`, description: `${t.name} (${t.latin}), visina ${s.label}`, image: img(t.img, 1200), brand: { '@type': 'Brand', name: SITE.name }, offers: { '@type': 'Offer', price: p, priceCurrency: 'EUR', availability: 'https://schema.org/InStock', url: `${SITE.domain}/vrste/${t.slug}/${s.slug}` } }],
       body: `<section><div class="w two"><div><h2>${t.name} visine ${s.label}</h2><p>${t.name} od ${s.label} odličan je izbor za ${s.use}. ${t.short}</p>
-<table><tr><th>Cijena</th><td><strong>${p} €</strong></td></tr><tr><th>Strop</th><td>pogodno za ${s.ceil}</td></tr><tr><th>Stalak</th><td>${s.stand}</td></tr><tr><th>Dnevno zalijevanje</th><td>${s.water}</td></tr><tr><th>Trajnost</th><td>${t.hold}</td></tr></table>
+<div class="tw"><table><tr><th>Cijena</th><td><strong>${p} €</strong></td></tr><tr><th>Strop</th><td>pogodno za ${s.ceil}</td></tr><tr><th>Stalak</th><td>${s.stand}</td></tr><tr><th>Dnevno zalijevanje</th><td>${s.water}</td></tr><tr><th>Trajnost</th><td>${t.hold}</td></tr></table></div>
 <p>${t.body}</p><h2>Druge visine</h2><p>${sizes.filter(x => x !== s).map(x => `<a class="pill" href="/vrste/${t.slug}/${x.slug}">${x.label} – ${priceFor(t, x)} €</a>`).join('')}</p>
 <h2>Ista visina, druga vrsta</h2><p>${TYPES.filter(x => x !== t && (x.slug !== 'bor-u-tegli' || SIZES.indexOf(s) < 4)).map(x => `<a class="pill" href="/vrste/${x.slug}/${s.slug}">${x.name} ${s.label}</a>`).join('')}</p></div><div>${orderForm('', t.slug)}</div></div></section>`,
     });
@@ -315,9 +324,9 @@ for (const g of GUIDES) {
 // ---------- Statične stranice ----------
 const simple = (url, title, desc, h1, html, extra = {}) => layout({ url, title, desc, h1, crumbs: [[h1, url]], body: `<section><div class="w two"><div>${html}</div><div>${orderForm()}</div></div></section>`, ...extra });
 simple('/cijene', `Cijene borova ${SITE.year} i cijena dostave – Zagreb`, `Cijene božićnih drvaca ${SITE.year}: Nordmann jelka, jela, smreka, omorika i bor u tegli po visinama, uz cijene dostave po zonama Zagreba.`, `Cijene borova i dostave ${SITE.year}.`,
-  `<h2>Cijene drvaca</h2>${priceTable()}<h2>Cijene dostave</h2><table><thead><tr><th>Zona</th><th>Cijena</th><th>Rok</th></tr></thead><tbody>${Object.values(ZONES).map(z => `<tr><td>${z.name}</td><td>${z.feeNote}</td><td>${z.when}</td></tr>`).join('')}</tbody></table><h2>Dodaci</h2><table><tr><td>Stalak (do 175 cm)</td><td>15 €</td></tr><tr><td>Stalak (do 250 cm)</td><td>25 €</td></tr><tr><td>Postavljanje u stalak</td><td>5 €</td></tr><tr><td>Odvoz nakon blagdana</td><td>10–15 €</td></tr></table>`,
+  `<h2>Cijene drvaca</h2>${priceTable()}<h2>Cijene dostave</h2><div class="tw"><table><thead><tr><th>Zona</th><th>Cijena</th><th>Rok</th></tr></thead><tbody>${Object.values(ZONES).map(z => `<tr><td>${z.name}</td><td>${z.feeNote}</td><td>${z.when}</td></tr>`).join('')}</tbody></table></div><h2>Dodaci</h2><div class="tw"><table><tr><td>Stalak (do 175 cm)</td><td>15 €</td></tr><tr><td>Stalak (do 250 cm)</td><td>25 €</td></tr><tr><td>Postavljanje u stalak</td><td>5 €</td></tr><tr><td>Odvoz nakon blagdana</td><td>10–15 €</td></tr></table></div>`,
   { faq: [['Jesu li cijene s PDV-om?', 'Da, sve cijene uključuju PDV.'], ['Ima li popusta za više stabala?', 'Za 3 i više stabala ili narudžbe tvrtki pošaljite upit za ponudu.']] });
-simple('/bor-u-tegli', 'Bor u tegli Zagreb – živo božićno drvce s dostavom', 'Bor u tegli s dostavom u Zagrebu: živo božićno drvce s korijenom koje nakon blagdana posadite u vrt. Smreka, omorika i Nordmann u posudi.', 'Bor u tegli s dostavom', `<p>${T['bor-u-tegli'].body}</p><p><a href="/savjeti/bor-u-tegli-sadnja">Kako posaditi bor nakon blagdana →</a></p><h2>Cijene</h2><table>${SIZES.slice(0, 4).map(s => `<tr><td>${s.label}</td><td>${priceFor(T['bor-u-tegli'], s)} €</td></tr>`).join('')}</table>`, { heroImg: 'farm' });
+simple('/bor-u-tegli', 'Bor u tegli Zagreb – živo božićno drvce s dostavom', 'Bor u tegli s dostavom u Zagrebu: živo božićno drvce s korijenom koje nakon blagdana posadite u vrt. Smreka, omorika i Nordmann u posudi.', 'Bor u tegli s dostavom', `<p>${T['bor-u-tegli'].body}</p><p><a href="/savjeti/bor-u-tegli-sadnja">Kako posaditi bor nakon blagdana →</a></p><h2>Cijene</h2><div class="tw"><table>${SIZES.slice(0, 4).map(s => `<tr><td>${s.label}</td><td>${priceFor(T['bor-u-tegli'], s)} €</td></tr>`).join('')}</table></div>`, { heroImg: 'farm' });
 simple('/odvoz-borova', 'Odvoz bora nakon blagdana – Zagreb', 'Odvoz božićnog drvca nakon blagdana u Zagrebu: iznosimo bor iz stana u vreći i zbrinjavamo ga kao biootpad. Rezervirajte termin već uz narudžbu.', 'Odvoz bora nakon blagdana',
   `<p>Rezervirajte odvoz uz narudžbu ili nas nazovite nakon blagdana. Drvce stavljamo u vreću još u stanu, pa iglice ne ostaju po stubištu i liftu.</p><h2>Odvoz po kvartovima</h2><p>${LOCATIONS.filter(l => COMBO_DISTRICTS.has(l.district)).map(l => `<a class="pill" href="/dostava-borova/${l.slug}/odvoz-bora">${l.name}</a>`).join('')}</p>`, { heroImg: 'carry' });
 simple('/za-tvrtke', 'Božićna drvca za tvrtke i urede u Zagrebu', 'Velika božićna drvca za urede, trgovine, hotele i vrtiće u Zagrebu: dostava, postavljanje, kićenje i odvoz. R1 račun i ponuda isti dan.', 'Božićna drvca za tvrtke', GUIDES.find(g => g.slug === 'bozicno-drvce-za-urede').html, { heroImg: 'warehouse' });

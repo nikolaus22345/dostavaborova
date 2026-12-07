@@ -18,16 +18,16 @@ export const GUIDES = [
 <h2>Bez aditiva</h2><p>Šećer, aspirin i slična "kućna sredstva" ne pomažu; čista voda iz slavine je sasvim dovoljna.</p>` },
   { slug: 'nordmann-ili-smreka', title: 'Nordmann ili smreka: koje drvce je bolje?', h1: 'Nordmann jelka ili smreka – usporedba', img: 'redWhite',
     desc: 'Usporedba Nordmann jelke i smreke: cijena, trajnost, miris i iglice. Saznajte koje božićno drvce je bolje za vaš stan u Zagrebu.',
-    html: `<table><thead><tr><th></th><th>Nordmann jelka</th><th>Smreka</th></tr></thead><tbody>
+    html: `<div class="tw"><table><thead><tr><th></th><th>Nordmann jelka</th><th>Smreka</th></tr></thead><tbody>
 <tr><td>Trajnost u stanu</td><td>4–6 tjedana</td><td>1–2 tjedna</td></tr><tr><td>Iglice</td><td>mekane, ne bodu</td><td>kratke, bodu</td></tr>
-<tr><td>Miris</td><td>blag</td><td>jak, klasičan</td></tr><tr><td>Cijena (150–175 cm)</td><td>125 €</td><td>67 €</td></tr></tbody></table>
+<tr><td>Miris</td><td>blag</td><td>jak, klasičan</td></tr><tr><td>Cijena (150–175 cm)</td><td>125 €</td><td>67 €</td></tr></tbody></table></div>
 <h2>Kada odabrati Nordmann?</h2><p>Kada drvce kitite rano, imate malu djecu ili ljubimce ili jednostavno ne želite usisavati iglice. <a href="/vrste/nordmann-jelka">Više o Nordmann jelki</a>.</p>
 <h2>Kada odabrati smreku?</h2><p>Kada želite tradicionalni miris, povoljniju cijenu i kitite tek pred Badnjak. <a href="/vrste/smreka">Više o smreki</a>.</p>` },
   { slug: 'koliki-bor-za-stan', title: 'Koliki bor kupiti? Visina prema stropu i prostoru', h1: 'Koliki bor odabrati za svoj stan', img: 'fireplace',
     desc: 'Kako izmjeriti prostor i odabrati pravu visinu božićnog drvca: tablica visina prema stropu, širina krošnje i savjeti za lift i stubište.',
     html: `<p>Najčešća pogreška je prevelik bor. Pravilo je jednostavno: visina stropa minus 30 cm.</p>
-<table><thead><tr><th>Visina stropa</th><th>Preporučena visina drvca</th></tr></thead><tbody>
-<tr><td>2,4 m</td><td><a href="/vrste/nordmann-jelka/175-200-cm">do 200 cm</a> (idealno 175–190)</td></tr><tr><td>2,6 m</td><td>do 220 cm</td></tr><tr><td>2,8 m</td><td><a href="/vrste/nordmann-jelka/200-250-cm">200–250 cm</a></td></tr><tr><td>3 m i više</td><td><a href="/vrste/nordmann-jelka/250-300-cm">250–300 cm</a></td></tr></tbody></table>
+<div class="tw"><table><thead><tr><th>Visina stropa</th><th>Preporučena visina drvca</th></tr></thead><tbody>
+<tr><td>2,4 m</td><td><a href="/vrste/nordmann-jelka/175-200-cm">do 200 cm</a> (idealno 175–190)</td></tr><tr><td>2,6 m</td><td>do 220 cm</td></tr><tr><td>2,8 m</td><td><a href="/vrste/nordmann-jelka/200-250-cm">200–250 cm</a></td></tr><tr><td>3 m i više</td><td><a href="/vrste/nordmann-jelka/250-300-cm">250–300 cm</a></td></tr></tbody></table></div>
 <h2>Ne zaboravite širinu</h2><p>Nordmann od 180 cm u donjem dijelu ima 100–120 cm promjera. Ako imate manje mjesta, birajte <a href="/vrste/omorika">omoriku</a>.</p>
 <h2>Lift i stubište</h2><p>Drvce dostavljamo umotano u mrežu, pa stane u većinu liftova do visine od oko 200 cm (nagnuto).</p>` },
   { slug: 'stalak-za-bozicno-drvce', title: 'Stalak za božićno drvce: kako odabrati pravi', h1: 'Kako odabrati stalak za božićno drvce', img: 'baubles',
