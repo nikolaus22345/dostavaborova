@@ -3,9 +3,9 @@ export const SITE = {
   domain: 'https://dostavaborova.com.hr',
   name: 'Dostava Borova Zagreb',
   shortName: 'Dostava Borova',
-  phone: '+385 99 000 0000', // TODO: pravi broj
-  phoneHref: '+385990000000',
-  whatsapp: '385990000000', // TODO
+  phone: '+385 97 601 9558', // TODO: pravi broj
+  phoneHref: '+385976019558',
+  whatsapp: '385976019558', // TODO
   email: 'narudzbe@dostavaborova.com.hr', // TODO
   street: 'Dubrava', // TODO: adresa skladišta / prodajnog mjesta
   city: 'Zagreb',
