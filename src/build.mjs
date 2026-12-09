@@ -137,7 +137,7 @@ function orderForm(prefLoc = '', prefType = '', idp = 'f') {
 <label for="${idp}6">Dodaci</label><select id="${idp}6" name="Dodaci"><option value="">bez dodataka</option><option>stalak</option><option>stalak + postavljanje</option><option>odvoz nakon blagdana</option><option>stalak + odvoz</option></select>
 <label for="${idp}7">Napomena</label><textarea id="${idp}7" name="Napomena" rows="2" placeholder="Kat, lift, željeno vrijeme…"></textarea>
 <input type="text" name="web" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px" aria-hidden="true">
-<p><button class="btn" type="submit">Pošalji narudžbu</button></p><p class="st note" role="status"></p><p class="note">Plaćanje gotovinom ili karticom pri dostavi. Potvrdu termina šaljemo u roku od sat vremena.</p></form>`;
+<p><button class="btn" type="submit">Pošalji narudžbu</button></p><p class="st note" role="status"></p><p class="note">Plaćanje gotovinom pri dostavi. Potvrdu termina šaljemo u roku od sat vremena.</p></form>`;
 }
 
 const howItWorks = `<section><div class="w"><h2>Kako funkcionira dostava</h2><div class="steps"><div><h3>Odaberite drvce</h3><p>Vrsta i visina – ili nam samo recite visinu stropa.</p></div><div><h3>Odaberite termin</h3><p>Dostava u terminu koji vama odgovara, i vikendom.</p></div><div><h3>Unosimo do stana</h3><p>Svježi rez, mreža i unos do vrata, bez doplate do 4. kata.</p></div><div><h3>Odvoz nakon blagdana</h3><p>Po želji odnesemo drvce kad blagdani prođu.</p></div></div></div></section>`;
@@ -171,7 +171,7 @@ ${MAPSECT}<section><div class="w"><h2>Savjeti za božićno drvce</h2><div class=
     ['Mogu li dobiti bor isti dan?', 'Da – u istočnom Zagrebu za narudžbe zaprimljene do 12 sati, a u ostatku grada najčešće također, ovisno o rasporedu ruta.'],
     ['Unosite li bor u stan?', 'Da, drvce unosimo do vrata stana. Do 4. kata bez lifta unos je bez doplate.'],
     ['Koje drvce najdulje traje?', 'Nordijska jelka uz redovito zalijevanje drži iglice 4 do 6 tjedana.'],
-    ['Kako mogu platiti?', 'Gotovinom ili karticom pri dostavi, a tvrtke i virmanski uz račun R1.'],
+    ['Kako mogu platiti?', 'Gotovinom pri dostavi, a tvrtke i virmanski uz račun R1.'],
   ],
 });
 
@@ -352,7 +352,7 @@ const allFaq = [
   ['Jesu li borovi svježi?', 'Drvca dobivamo s plantaža tijekom cijele sezone i čuvamo ih na hladnom, a rez obnavljamo neposredno prije dostave.'],
   ['Dostavljate li izvan Zagreba?', `Ne, dostava je moguća samo na području Grada Zagreba. Drvce možete preuzeti i sami na prodajnom mjestu, ${SITE.street}.`],
   ['Kada počinje prodaja?', `Prodaja na prodajnom mjestu ${SITE.street} i dostava kreću ${SITE.saleStart}.`],
-  ['Kako platiti?', 'Gotovinom ili karticom pri dostavi; tvrtke i virmanski.'],
+  ['Kako platiti?', 'Gotovinom pri dostavi; tvrtke i virmanski.'],
 ];
 simple('/cesta-pitanja', 'Česta pitanja o dostavi borova – Zagreb', 'Odgovori na najčešća pitanja o dostavi božićnih drvaca u Zagrebu: rokovi, cijene, plaćanje, svježina drvca, odvoz i zamjena.', 'Česta pitanja', '<p>Ne nalazite odgovor? <a href="/kontakt">Kontaktirajte nas</a>.</p>', { faq: allFaq });
 simple('/o-nama', 'O nama – Dostava Borova Zagreb', 'Lokalna dostava svježih božićnih drvaca iz istočnog Zagreba. Saznajte kako biramo drvca, kako dostavljamo i zašto nam kupci vjeruju.', 'O nama',
