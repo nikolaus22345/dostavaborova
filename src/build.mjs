@@ -151,12 +151,12 @@ const MAPSECT = `<section><div class="w"><h2>Prodajno mjesto: ${SITE.street}, Za
 const eastDistricts = DISTRICTS.filter(d => d.zone === 1);
 layout({
   url: '/', title: 'Dostava borova Zagreb – božićna drvca na kućnu adresu',
-  desc: `Svježa božićna drvca s dostavom na adresu u Zagrebu: Nordmann jelka, obična i srebrna smreka te bor u tegli. Istočni Zagreb (Dubrava, Sesvete, Peščenica, Maksimir) isti dan. Od ${minPrice} €.`,
+  desc: `Svježa božićna drvca s dostavom na adresu u Zagrebu: Nordijska jelka, obična i srebrna smreka te bor u tegli. Istočni Zagreb (Dubrava, Sesvete, Peščenica, Maksimir) isti dan. Od ${minPrice} €.`,
   h1: 'Dostava borova u Zagrebu – svježe božićno drvce do vaših vrata',
-  lead: 'Nordmann jelke, obične i srebrne smreke te borovi u tegli – dostavljeni i uneseni u stan bilo gdje u Gradu Zagrebu.',
+  lead: 'Nordijske jelke, obične i srebrne smreke te borovi u tegli – dostavljeni i uneseni u stan bilo gdje u Gradu Zagrebu.',
   body: `<section><div class="w"><h2>Kako želite svoje drvce?</h2><div class="grid">
 <div class="card">${pic('car', 'Dostava božićnog drvca vozilom', 480, 360)}<div class="p"><h3>Dostava na adresu</h3><p>Dostavljamo po cijelom Zagrebu, a najbrže u Dubravu, Sesvete, Peščenicu i Maksimir.</p><a href="/dostava-borova">Područja dostave →</a></div></div>
-<div class="card"><img src="/img/nordmann-i-srebrna-u-tegli.jpg" alt="Nordmann jelka i srebrna smreka u tegli s našeg prodajnog mjesta" width="480" height="360" loading="lazy" decoding="async" style="object-fit:cover;aspect-ratio:4/3;width:100%;height:auto"><div class="p"><h3>Bor u tegli</h3><p>Srebrna smreka, nordijska jela i obična smreka u tegli: živo drvce s korijenom koje nakon blagdana posadite u vrt.</p><a href="/bor-u-tegli">Više o boru u tegli →</a></div></div>
+<div class="card"><img src="/img/nordmann-i-srebrna-u-tegli.jpg" alt="Nordijska jelka i srebrna smreka u tegli s našeg prodajnog mjesta" width="480" height="360" loading="lazy" decoding="async" style="object-fit:cover;aspect-ratio:4/3;width:100%;height:auto"><div class="p"><h3>Bor u tegli</h3><p>Srebrna smreka, nordijska jela i obična smreka u tegli: živo drvce s korijenom koje nakon blagdana posadite u vrt.</p><a href="/bor-u-tegli">Više o boru u tegli →</a></div></div>
 <div class="card">${pic('warehouse', 'Velika božićna drvca za tvrtke', 480, 360)}<div class="p"><h3>Velika stabla i tvrtke</h3><p>Stabla do 3 m za urede, trgovine i hotele, s postavljanjem i kićenjem.</p><a href="/za-tvrtke">Ponuda za tvrtke →</a></div></div></div></div></section>
 <section><div class="w"><h2>Naša ponuda božićnih drvaca ${SITE.year}.</h2>${typeCards()}</div></section>
 ${howItWorks}
@@ -170,7 +170,7 @@ ${MAPSECT}<section><div class="w"><h2>Savjeti za božićno drvce</h2><div class=
     ['Gdje je prodajno mjesto i kada počinje prodaja?', `Prodajno mjesto je na adresi ${SITE.street} u Zagrebu (Sesvete). Prodaja kreće ${SITE.saleStart}.`],
     ['Mogu li dobiti bor isti dan?', 'Da – u istočnom Zagrebu za narudžbe zaprimljene do 12 sati, a u ostatku grada najčešće također, ovisno o rasporedu ruta.'],
     ['Unosite li bor u stan?', 'Da, drvce unosimo do vrata stana. Do 4. kata bez lifta unos je bez doplate.'],
-    ['Koje drvce najdulje traje?', 'Nordmann jelka uz redovito zalijevanje drži iglice 4 do 6 tjedana.'],
+    ['Koje drvce najdulje traje?', 'Nordijska jelka uz redovito zalijevanje drži iglice 4 do 6 tjedana.'],
     ['Kako mogu platiti?', 'Gotovinom ili karticom pri dostavi, a tvrtke i virmanski uz račun R1.'],
   ],
 });
@@ -190,7 +190,7 @@ for (const d of DISTRICTS) {
   const z = ZONES[d.zone];
   layout({
     url: `/gradske-cetvrti/${d.slug}`, title: `Dostava borova ${d.name} – božićna drvca`,
-    desc: `Dostava božićnih drvaca ${loc(d.name)}: ${locs.slice(0, 4).map(l => l.name).join(', ')} i okolica. ${z.when[0].toUpperCase() + z.when.slice(1)}. Nordmann jelka, smreka, srebrna smreka i bor u tegli.`,
+    desc: `Dostava božićnih drvaca ${loc(d.name)}: ${locs.slice(0, 4).map(l => l.name).join(', ')} i okolica. ${z.when[0].toUpperCase() + z.when.slice(1)}. Nordijska jelka, smreka, srebrna smreka i bor u tegli.`,
     h1: `Dostava borova – ${d.name}`, lead: `${z.name}: ${z.when}.`, heroImg: pick(['hero', 'lights', 'fireplace', 'redWhite', 'silver'], hash(d.slug)),
     crumbs: [['Područja dostave', '/dostava-borova'], [d.name, `/gradske-cetvrti/${d.slug}`]],
     body: `<section><div class="w two"><div><h2>Božićna drvca ${loc(d.name)}</h2><p>${d.text}</p><p><strong>Savjet:</strong> ${d.tip}</p>
@@ -204,16 +204,16 @@ for (const d of DISTRICTS) {
 
 // ---------- Kvartovi ----------
 const intros = [
-  (l, d) => `Tražite svježe božićno drvce ${loc(l.name)}? Dostavljamo Nordmann jelke, obične i srebrne smreke te borove u tegli izravno na vašu adresu – bez vožnje do prodajnog mjesta i bez nošenja.`,
+  (l, d) => `Tražite svježe božićno drvce ${loc(l.name)}? Dostavljamo Nordijske jelke, obične i srebrne smreke te borove u tegli izravno na vašu adresu – bez vožnje do prodajnog mjesta i bez nošenja.`,
   (l, d) => `Za stanovnike ${l.name === d.name ? 'ove četvrti' : 'kvarta ' + l.name} pripremili smo jednostavnu dostavu borova: odaberete drvce, mi ga dovezemo svježe odrezano i unesemo do stana.`,
   (l, d) => `Kupnja bora ne mora značiti gužve na placu i iglice u autu. ${l.name} je u našem području dostave (${d.name}), pa vam drvce donosimo u dogovorenom terminu.`,
   (l, d) => `Svake godine u prosincu dostavljamo stotine stabala u četvrt ${d.name}, a ${l.name} je jedno od mjesta gdje nas susjedi već znaju. Naručite drvce za nekoliko minuta.`,
   (l, d) => `Dostava borova ${loc(l.name)} radi jednostavno: vi odaberete vrstu i visinu, a mi dovozimo drvce sa svježim rezom, umotano u mrežu i spremno za stalak.`,
-  (l, d) => `Želite li klasičnu smreku, Nordmann jelku koja ne osipa iglice ili živo drvce u tegli – ${loc(l.name)} dostavljamo sve vrste, uz stalak i odvoz po želji.`,
+  (l, d) => `Želite li klasičnu smreku, Nordijsku jelku koja ne osipa iglice ili živo drvce u tegli – ${loc(l.name)} dostavljamo sve vrste, uz stalak i odvoz po želji.`,
 ];
 const recFor = (d, seed) => {
   const houses = ['sesvete', 'podsljeme', 'brezovica', 'podsused-vrapce', 'zagrebacka-zupanija'].includes(d.slug);
-  return houses ? ['Nordmann jelku 200–250 cm', 'a za dvorište i bor u tegli'] : pick([['Nordmann jelku 150–200 cm', 'jer ne osipa iglice'], ['srebrnu smreku', 'zbog upečatljive plavkaste boje'], ['običnu smreku', 'za kraće blagdansko razdoblje']], seed);
+  return houses ? ['Nordijsku jelku 200–250 cm', 'a za dvorište i bor u tegli'] : pick([['Nordijsku jelku 150–200 cm', 'jer ne osipa iglice'], ['srebrnu smreku', 'zbog upečatljive plavkaste boje'], ['običnu smreku', 'za kraće blagdansko razdoblje']], seed);
 };
 
 for (const l of LOCATIONS) {
@@ -226,7 +226,7 @@ for (const l of LOCATIONS) {
   const title = `Dostava borova ${l.name} – božićno drvce na adresu`;
   layout({
     url: `/dostava-borova/${l.slug}`, title: title.length > 60 ? `Dostava borova ${l.name} – božićno drvce` : title,
-    desc: `Dostava božićnih drvaca ${loc(l.name)} (${d.name}): Nordmann jelka, obična i srebrna smreka te bor u tegli od ${minPrice} €. ${z.when[0].toUpperCase() + z.when.slice(1)}, unos do stana.`,
+    desc: `Dostava božićnih drvaca ${loc(l.name)} (${d.name}): Nordijska jelka, obična i srebrna smreka te bor u tegli od ${minPrice} €. ${z.when[0].toUpperCase() + z.when.slice(1)}, unos do stana.`,
     h1: `Dostava borova ${loc(l.name)}`, lead: `${z.name} · ${z.when} · ${z.feeNote}`,
     heroImg: pick(['hero', 'lights', 'fireplace', 'redWhite', 'silver', 'closeLights', 'baubles'], seed),
     crumbs: [['Područja dostave', '/dostava-borova'], [d.name, `/gradske-cetvrti/${d.slug}`], [l.name, `/dostava-borova/${l.slug}`]],
@@ -244,7 +244,7 @@ ${howItWorks}
       [`Koliko košta dostava bora ${loc(l.name)}?`, `Za ${l.name} vrijedi ${z.name.toLowerCase()}: ${z.feeNote}.`],
       [`Kada mogu dobiti drvce ${loc(l.name)}?`, `${z.when[0].toUpperCase() + z.when.slice(1)}. Termin biramo zajedno – ${z.window}.`],
       [`Možete li odnijeti bor nakon blagdana?`, `Da, uz narudžbu možete rezervirati <a href="/odvoz-borova">odvoz bora</a> ${loc(l.name)} u siječnju.`],
-      [`Koje drvce je najbolje za stan ${loc(l.name)}?`, `Za stanove preporučujemo Nordmann jelku 150–200 cm jer ne osipa iglice, a za kraće blagdane povoljnu običnu smreku.`],
+      [`Koje drvce je najbolje za stan ${loc(l.name)}?`, `Za stanove preporučujemo Nordijsku jelku 150–200 cm jer ne osipa iglice, a za kraće blagdane povoljnu običnu smreku.`],
     ],
   });
 
@@ -288,9 +288,9 @@ ${howItWorks}
 
 // ---------- Vrste ----------
 layout({
-  url: '/vrste', title: 'Vrste božićnih drvaca – Nordmann, jela, smreka, bor',
-  desc: 'Usporedite vrste božićnih drvaca: Nordmann jelka, obična smreka, srebrna smreka i bor u tegli. Cijene, trajnost i savjeti.',
-  h1: 'Vrste božićnih drvaca', lead: 'Svaka vrsta ima svoje prednosti – od trajnosti Nordmanna do mirisa smreke.', crumbs: [['Vrste borova', '/vrste']],
+  url: '/vrste', title: 'Vrste božićnih drvaca – Nordijska jelka, smreka, bor',
+  desc: 'Usporedite vrste božićnih drvaca: Nordijska jelka, obična smreka, srebrna smreka i bor u tegli. Cijene, trajnost i savjeti.',
+  h1: 'Vrste božićnih drvaca', lead: 'Svaka vrsta ima svoje prednosti – od trajnosti Nordijske jelke do mirisa smreke.', crumbs: [['Vrste borova', '/vrste']],
   body: `<section><div class="w">${typeCards()}</div></section><section><div class="w"><h2>Usporedba</h2><div class="tw"><table><thead><tr><th>Vrsta</th><th>Trajnost</th><th>Iglice</th><th>Miris</th><th>Od</th></tr></thead><tbody>${TYPES.map(t => `<tr><td><a href="/vrste/${t.slug}">${t.name}</a></td><td>${t.hold}</td><td>${t.needles}</td><td>${t.scent}</td><td>${fromPrice(t)}</td></tr>`).join('')}</tbody></table></div></div></section>`,
 });
 for (const t of TYPES) {
@@ -338,10 +338,10 @@ for (const g of GUIDES) {
 
 // ---------- Statične stranice ----------
 const simple = (url, title, desc, h1, html, extra = {}) => layout({ url, title, desc, h1, crumbs: [[h1, url]], body: `<section><div class="w two"><div>${html}</div><div>${orderForm()}</div></div></section>${extra.after || ''}`, ...extra });
-simple('/cijene', `Cijene borova ${SITE.year} i cijena dostave – Zagreb`, `Cijene božićnih drvaca ${SITE.year}: Nordmann jelka po visinama, obična i srebrna smreka te bor u tegli, uz cijene dostave po zonama Zagreba.`, `Cijene borova i dostave ${SITE.year}.`,
+simple('/cijene', `Cijene borova ${SITE.year} i cijena dostave – Zagreb`, `Cijene božićnih drvaca ${SITE.year}: Nordijska jelka po visinama, obična i srebrna smreka te bor u tegli, uz cijene dostave po zonama Zagreba.`, `Cijene borova i dostave ${SITE.year}.`,
   `<h2>Cijene drvaca</h2>${priceTable()}<h2>Cijene dostave</h2><div class="tw"><table><thead><tr><th>Zona</th><th>Cijena</th><th>Rok</th></tr></thead><tbody>${Object.values(ZONES).map(z => `<tr><td>${z.name}</td><td>${z.feeNote}</td><td>${z.when}</td></tr>`).join('')}</tbody></table></div><h2>Dodaci</h2><div class="tw"><table><tr><td>Stalak (do 200 cm)</td><td>15 €</td></tr><tr><td>Stalak (do 250 cm)</td><td>25 €</td></tr><tr><td>Postavljanje u stalak</td><td>5 €</td></tr><tr><td>Odvoz nakon blagdana</td><td>10–15 €</td></tr></table></div>`,
   { after: MAPSECT, faq: [['Jesu li cijene s PDV-om?', 'Da, sve cijene uključuju PDV.'], ['Ima li popusta za više stabala?', 'Za 3 i više stabala ili narudžbe tvrtki pošaljite upit za ponudu.']] });
-simple('/bor-u-tegli', 'Bor u tegli Zagreb – živo božićno drvce s dostavom', 'Bor u tegli s dostavom u Zagrebu: živo božićno drvce s korijenom koje nakon blagdana posadite u vrt. Obična smreka, srebrna smreka i Nordmann jela u posudi.', 'Bor u tegli s dostavom', `<p>${T['bor-u-tegli'].body}</p><p><a href="/savjeti/bor-u-tegli-sadnja">Kako posaditi bor nakon blagdana →</a></p><h2>Cijene</h2>${priceTable([T['bor-u-tegli']])}`, { heroImg: 'farm' });
+simple('/bor-u-tegli', 'Bor u tegli Zagreb – živo božićno drvce s dostavom', 'Bor u tegli s dostavom u Zagrebu: živo božićno drvce s korijenom koje nakon blagdana posadite u vrt. Obična smreka, srebrna smreka i Nordijska jelka u posudi.', 'Bor u tegli s dostavom', `<p>${T['bor-u-tegli'].body}</p><p><a href="/savjeti/bor-u-tegli-sadnja">Kako posaditi bor nakon blagdana →</a></p><h2>Cijene</h2>${priceTable([T['bor-u-tegli']])}`, { heroImg: 'farm' });
 simple('/odvoz-borova', 'Odvoz bora nakon blagdana – Zagreb', 'Odvoz božićnog drvca nakon blagdana u Zagrebu: iznosimo bor iz stana u vreći i zbrinjavamo ga kao biootpad. Rezervirajte termin već uz narudžbu.', 'Odvoz bora nakon blagdana',
   `<p>Rezervirajte odvoz uz narudžbu ili nas nazovite nakon blagdana. Drvce stavljamo u vreću još u stanu, pa iglice ne ostaju po stubištu i liftu.</p><h2>Odvoz po kvartovima</h2><p>${LOCATIONS.filter(l => COMBO_DISTRICTS.has(l.district)).map(l => `<a class="pill" href="/dostava-borova/${l.slug}/odvoz-bora">${l.name}</a>`).join('')}</p>`, { heroImg: 'carry' });
 simple('/za-tvrtke', 'Božićna drvca za tvrtke i urede u Zagrebu', 'Velika božićna drvca za urede, trgovine, hotele i vrtiće u Zagrebu: dostava, postavljanje, kićenje i odvoz. R1 račun i ponuda isti dan.', 'Božićna drvca za tvrtke', GUIDES.find(g => g.slug === 'bozicno-drvce-za-urede').html, { heroImg: 'warehouse' });

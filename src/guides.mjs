@@ -1,34 +1,34 @@
 // Savjeti (blog). html: sadržaj članka.
 export const GUIDES = [
   { slug: 'kako-odabrati-bozicno-drvce', title: 'Kako odabrati božićno drvce: vodič za 2026.', h1: 'Kako odabrati pravo božićno drvce', img: 'pick',
-    desc: 'Nordmann, jela, smreka ili bor u tegli? Usporedba vrsta, visina i cijena da odaberete božićno drvce koje će izgledati lijepo do Sveta tri kralja.',
+    desc: 'Nordijska jelka, smreka ili bor u tegli? Usporedba vrsta, visina i cijena da odaberete božićno drvce koje će izgledati lijepo do Sveta tri kralja.',
     html: `<p>Pravo božićno drvce birate prema tri stvari: koliko dugo ga želite držati u stanu, koliko imate prostora i koliko vam je važan miris.</p>
-<h2>1. Koliko dugo će stajati?</h2><p>Ako bor kitite početkom prosinca, birajte <a href="/vrste/nordmann-jelka">Nordmann jelku</a> – drži iglice 4 do 6 tjedana. Za kraće razdoblje (od 20. prosinca) odlično će poslužiti i povoljnija <a href="/vrste/smreka">obična smreka</a>.</p>
-<h2>2. Koliko imate prostora?</h2><p>Izmjerite visinu stropa i oduzmite 20–30 cm za stalak i zvijezdu na vrhu. Za većinu stanova dovoljna je <a href="/vrste/nordmann-jelka/150-200-cm">Nordmann jelka 150–200 cm</a>, a za kuće i visoke stropove birajte 200–250 ili 250–300 cm. Ako želite nešto posebno, <a href="/vrste/srebrna-smreka">srebrna smreka</a> ima plavkastu boju i vrlo čvrste grane.</p>
-<h2>3. Miris ili trajnost?</h2><p>Obična smreka najjače miriše, a Nordmann najdulje traje. Ako želite oboje, uzmite Nordmann i u kut stavite nekoliko smrekovih grančica.</p>
-<h2>4. Djeca i ljubimci</h2><p>Mekane iglice Nordmann jelke ne bodu, pa su sigurniji izbor za domove s malom djecom, psima i mačkama.</p>
+<h2>1. Koliko dugo će stajati?</h2><p>Ako bor kitite početkom prosinca, birajte <a href="/vrste/nordmann-jelka">Nordijsku jelku</a> – drži iglice 4 do 6 tjedana. Za kraće razdoblje (od 20. prosinca) odlično će poslužiti i povoljnija <a href="/vrste/smreka">obična smreka</a>.</p>
+<h2>2. Koliko imate prostora?</h2><p>Izmjerite visinu stropa i oduzmite 20–30 cm za stalak i zvijezdu na vrhu. Za većinu stanova dovoljna je <a href="/vrste/nordmann-jelka/150-200-cm">Nordijska jelka 150–200 cm</a>, a za kuće i visoke stropove birajte 200–250 ili 250–300 cm. Ako želite nešto posebno, <a href="/vrste/srebrna-smreka">srebrna smreka</a> ima plavkastu boju i vrlo čvrste grane.</p>
+<h2>3. Miris ili trajnost?</h2><p>Obična smreka najjače miriše, a Nordijska jelka najdulje traje. Ako želite oboje, uzmite Nordijsku jelku i u kut stavite nekoliko smrekovih grančica.</p>
+<h2>4. Djeca i ljubimci</h2><p>Mekane iglice Nordijske jelke ne bodu, pa su sigurniji izbor za domove s malom djecom, psima i mačkama.</p>
 <h2>5. Živo drvce?</h2><p><a href="/bor-u-tegli">Bor u tegli</a> možete nakon blagdana posaditi u vrt – samo ga u toplom stanu držite najviše 10 dana.</p>` },
   { slug: 'kako-odrzati-bor-svjezim', title: 'Kako održati bor svježim do Sveta tri kralja', h1: 'Kako održati bor svježim cijele blagdane', img: 'lights',
-    desc: 'Sedam provjerenih savjeta da vaš bor ne osipa iglice: svježi rez, voda, temperatura i položaj u stanu. Praktični vodič za Nordmann, jelu i smreku.',
+    desc: 'Sedam provjerenih savjeta da vaš bor ne osipa iglice: svježi rez, voda, temperatura i položaj u stanu. Praktični vodič za nordijsku jelku i smreku.',
     html: `<p>Rezano drvce je i dalje živo – kroz deblo upija vodu, a o tome ovisi koliko će dugo zadržati iglice.</p>
 <h2>Svježi rez</h2><p>Prije postavljanja odrežite 2–3 cm s dna debla. Svi naši borovi stižu sa svježim rezom, pa ih samo stavite u stalak s vodom unutar nekoliko sati.</p>
 <h2>Voda, voda, voda</h2><p>Prvih dana drvce popije i do 2 litre vode dnevno. Provjeravajte stalak svako jutro – ako dno debla ostane na suhom, smola zatvori pore i drvce više ne može piti.</p>
 <h2>Dalje od topline</h2><p>Radijator, kamin i podno grijanje isušuju iglice. Idealno mjesto je barem metar od izvora topline, a temperatura u prostoriji što niža.</p>
 <h2>LED lampice</h2><p>LED lampice se gotovo ne griju, pa ne isušuju grane i sigurnije su od starih žaruljica.</p>
 <h2>Bez aditiva</h2><p>Šećer, aspirin i slična "kućna sredstva" ne pomažu; čista voda iz slavine je sasvim dovoljna.</p>` },
-  { slug: 'nordmann-ili-smreka', title: 'Nordmann ili smreka: koje drvce je bolje?', h1: 'Nordmann jelka ili smreka – usporedba', img: 'redWhite',
-    desc: 'Usporedba Nordmann jelke i smreke: cijena, trajnost, miris i iglice. Saznajte koje božićno drvce je bolje za vaš stan u Zagrebu.',
-    html: `<div class="tw"><table><thead><tr><th></th><th>Nordmann jelka</th><th>Smreka</th></tr></thead><tbody>
+  { slug: 'nordmann-ili-smreka', title: 'Nordijska jelka ili smreka: koje drvce je bolje?', h1: 'Nordijska jelka ili smreka – usporedba', img: 'redWhite',
+    desc: 'Usporedba Nordijske jelke i smreke: cijena, trajnost, miris i iglice. Saznajte koje božićno drvce je bolje za vaš stan u Zagrebu.',
+    html: `<div class="tw"><table><thead><tr><th></th><th>Nordijska jelka</th><th>Smreka</th></tr></thead><tbody>
 <tr><td>Trajnost u stanu</td><td>4–6 tjedana</td><td>1–2 tjedna</td></tr><tr><td>Iglice</td><td>mekane, ne bodu</td><td>kratke, bodu</td></tr>
 <tr><td>Miris</td><td>blag</td><td>jak, klasičan</td></tr><tr><td>Cijena</td><td>od 60 € (150–200 cm)</td><td>40 €</td></tr></tbody></table></div>
-<h2>Kada odabrati Nordmann?</h2><p>Kada drvce kitite rano, imate malu djecu ili ljubimce ili jednostavno ne želite usisavati iglice. <a href="/vrste/nordmann-jelka">Više o Nordmann jelki</a>.</p>
+<h2>Kada odabrati Nordijsku jelku?</h2><p>Kada drvce kitite rano, imate malu djecu ili ljubimce ili jednostavno ne želite usisavati iglice. <a href="/vrste/nordmann-jelka">Više o Nordijskoj jelki</a>.</p>
 <h2>Kada odabrati smreku?</h2><p>Kada želite tradicionalni miris, povoljniju cijenu i kitite tek pred Badnjak. <a href="/vrste/smreka">Više o smreki</a>.</p>` },
   { slug: 'koliki-bor-za-stan', title: 'Koliki bor kupiti? Visina prema stropu i prostoru', h1: 'Koliki bor odabrati za svoj stan', img: 'fireplace',
     desc: 'Kako izmjeriti prostor i odabrati pravu visinu božićnog drvca: tablica visina prema stropu, širina krošnje i savjeti za lift i stubište.',
     html: `<p>Najčešća pogreška je prevelik bor. Pravilo je jednostavno: visina stropa minus 30 cm.</p>
 <div class="tw"><table><thead><tr><th>Visina stropa</th><th>Preporučena visina drvca</th></tr></thead><tbody>
 <tr><td>2,4 m</td><td><a href="/vrste/nordmann-jelka/150-200-cm">150–200 cm</a> (idealno do 190)</td></tr><tr><td>2,6 m</td><td>do 220 cm</td></tr><tr><td>2,8 m</td><td><a href="/vrste/nordmann-jelka/200-250-cm">200–250 cm</a></td></tr><tr><td>3 m i više</td><td><a href="/vrste/nordmann-jelka/250-300-cm">250–300 cm</a></td></tr></tbody></table></div>
-<h2>Ne zaboravite širinu</h2><p>Nordmann od 180 cm u donjem dijelu ima 100–120 cm promjera. Ako imate manje mjesta, birajte nižu jelku ili <a href="/bor-u-tegli">bor u tegli</a>.</p>
+<h2>Ne zaboravite širinu</h2><p>Nordijska jelka od 180 cm u donjem dijelu ima 100–120 cm promjera. Ako imate manje mjesta, birajte nižu jelku ili <a href="/bor-u-tegli">bor u tegli</a>.</p>
 <h2>Lift i stubište</h2><p>Drvce dostavljamo umotano u mrežu, pa stane u većinu liftova do visine od oko 200 cm (nagnuto).</p>` },
   { slug: 'stalak-za-bozicno-drvce', title: 'Stalak za božićno drvce: kako odabrati pravi', h1: 'Kako odabrati stalak za božićno drvce', img: 'baubles',
     desc: 'Koji stalak za božićno drvce kupiti prema promjeru debla i visini bora? Savjeti za stabilnost, rezervoar za vodu i sigurnost.',
@@ -49,13 +49,13 @@ export const GUIDES = [
 <h2>Sami u reciklažno dvorište</h2><p>Bez ukrasa, lampica i stalka drvce možete predati u gradska reciklažna dvorišta kao biootpad. Provjerite radno vrijeme najbližeg dvorišta.</p>
 <h2>Bor u tegli</h2><p>Ako ste imali <a href="/bor-u-tegli">bor u tegli</a>, posadite ga – to je najbolje recikliranje.</p>` },
   { slug: 'kada-kupiti-bor', title: 'Kada kupiti bor za Božić? Najbolji termin', h1: 'Kada je najbolje vrijeme za kupnju bora', img: 'family',
-    desc: 'Kada kupiti božićno drvce da bude svježe do blagdana? Termini za Nordmann jelku, jelu, smreku i bor u tegli te savjeti za rezervaciju.',
+    desc: 'Kada kupiti božićno drvce da bude svježe do blagdana? Termini za Nordijsku jelku, jelu, smreku i bor u tegli te savjeti za rezervaciju.',
     html: `<p>Termin ovisi o vrsti drvca i o tome kada ga želite okititi.</p>
-<p>Prodaja na našem prodajnom mjestu (Sesvetska cesta 34) i dostava kreću 15. prosinca.</p><ul><li><strong>Nordmann jelka i srebrna smreka:</strong> odmah od 15. prosinca.</li><li><strong>Smreka:</strong> od 18. prosinca.</li><li><strong>Bor u tegli:</strong> par dana prije Badnjaka.</li></ul>
+<p>Prodaja na našem prodajnom mjestu (Sesvetska cesta 34) i dostava kreću 15. prosinca.</p><ul><li><strong>Nordijska jelka i srebrna smreka:</strong> odmah od 15. prosinca.</li><li><strong>Smreka:</strong> od 18. prosinca.</li><li><strong>Bor u tegli:</strong> par dana prije Badnjaka.</li></ul>
 <h2>Rezervirajte termin dostave</h2><p>Zadnji tjedan pred Božić najtraženiji je, pa termin dostave rezervirajte ranije. <a href="/narudzba">Naručite online</a>.</p>` },
   { slug: 'bor-i-kucni-ljubimci', title: 'Božićno drvce, psi i mačke: savjeti za siguran dom', h1: 'Božićno drvce i kućni ljubimci', img: 'closeLights',
     desc: 'Kako postaviti božićno drvce sigurno za pse i mačke: odabir vrste, stabilan stalak, lampice i ukrasi. Praktični savjeti za vlasnike ljubimaca.',
-    html: `<h2>Odaberite mekane iglice</h2><p>Nordmann jelka ima mekane iglice koje ne ozljeđuju šape.</p>
+    html: `<h2>Odaberite mekane iglice</h2><p>Nordijska jelka ima mekane iglice koje ne ozljeđuju šape.</p>
 <h2>Stabilan stalak</h2><p>Mačke vole penjanje, pa je težak stalak s vijcima obavezan. Visoka drvca dodatno pričvrstite tankom žicom za zid.</p>
 <h2>Voda u stalku</h2><p>Pokrijte rezervoar da ljubimci ne piju vodu u kojoj stoji drvce.</p>
 <h2>Ukrasi</h2><p>Lomljive ukrase stavite na gornje grane, a kabele lampica sklonite iza drvca.</p>` },
@@ -82,5 +82,5 @@ export const GUIDES = [
   { slug: 'kako-pokupiti-iglice', title: 'Kako se riješiti iglica s poda i tepiha', h1: 'Kako pokupiti borove iglice', img: 'cone',
     desc: 'Jednostavni trikovi kako ukloniti borove iglice s tepiha, parketa i namještaja te kako spriječiti da ih uopće bude previše.',
     html: `<ul><li>ispod stalka stavite podlogu ili "suknju" za drvce</li><li>iglice s tepiha prvo pokupite gumenom rukavicom ili četkom, pa usisajte</li><li>usisivač s nastavkom za pukotine ne začepljuje se tako lako</li><li>na kraju sezone drvce iznesite u vreći</li></ul>
-<p>Najmanje iglica ostavlja <a href="/vrste/nordmann-jelka">Nordmann jelka</a>.</p>` },
+<p>Najmanje iglica ostavlja <a href="/vrste/nordmann-jelka">Nordijska jelka</a>.</p>` },
 ];
