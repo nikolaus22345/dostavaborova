@@ -126,7 +126,7 @@ function write(url, html) {
   fs.writeFileSync(file, html);
 }
 
-const priceTable = (types = TYPES) => `<div class="tw"><table><thead><tr><th>Drvce</th><th>Visina / izvedba</th><th>Cijena</th></tr></thead><tbody>${types.flatMap(t => t.offers.map(o => `<tr><td><a href="/vrste/${t.slug}">${t.slug === 'bor-u-tegli' ? o.label : t.name}</a></td><td>${o.size ? `<a href="/vrste/${t.slug}/${o.size}">${o.label}</a>` : t.slug === 'bor-u-tegli' ? 'živo drvce s korijenom' : 'po komadu'}</td><td><strong>${eur(o.price)}</strong></td></tr>`)).join('')}</tbody></table></div><p class="note">Cijene s PDV-om za sezonu ${SITE.year}. Dostava se naplaćuje prema zoni.</p>`;
+const priceTable = (types = TYPES) => `<div class="tw"><table><thead><tr><th>Drvce</th><th>Visina / izvedba</th><th>Cijena</th></tr></thead><tbody>${types.flatMap(t => t.offers.map(o => `<tr><td><a href="/vrste/${t.slug}">${t.slug === 'bor-u-tegli' ? o.label : t.name}</a></td><td>${o.size ? `<a href="/vrste/${t.slug}/${o.size}">${o.label}</a>` : t.slug === 'bor-u-tegli' ? '100–180 cm, živo drvce s korijenom' : o.label}</td><td><strong>${eur(o.price)}</strong></td></tr>`)).join('')}</tbody></table></div><p class="note">Cijene s PDV-om za sezonu ${SITE.year}. Dostava se naplaćuje prema zoni.</p>`;
 
 function orderForm(prefLoc = '', prefType = '', idp = 'f') {
   return `<form class="order box"${idp === 'f' ? ' id="narudzba"' : ''}><h3>Brza narudžba</h3>
