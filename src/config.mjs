@@ -19,6 +19,6 @@ export const SITE = {
 
 // Zone dostave
 export const ZONES = {
-  1: { name: 'Zona 1 – istočni Zagreb', fee: 0, feeNote: 'besplatna dostava uz narudžbu iznad 50 €, inače 5 €', when: 'isti dan za narudžbe zaprimljene do 12 sati', window: '2-satni termin po izboru' },
-  2: { name: 'Zona 2 – ostatak Zagreba', fee: 8, feeNote: '8 € (besplatno iznad 120 €)', when: 'sljedeći radni dan, a često i isti dan', window: '3-satni termin po izboru' },
+  1: { name: 'Istočni Zagreb', fee: null, feeNote: '10 €, 15 € ili 20 €, ovisno o području – točnu cijenu javljamo pri potvrdi narudžbe', when: 'isti dan za narudžbe zaprimljene do 12 sati', window: '2-satni termin po izboru' },
+  2: { name: 'Ostatak Zagreba', fee: null, feeNote: '10 €, 15 € ili 20 €, ovisno o području – točnu cijenu javljamo pri potvrdi narudžbe', when: 'sljedeći radni dan, a često i isti dan', window: '3-satni termin po izboru' },
 };

@@ -20,6 +20,21 @@
   ],
   "redirects": [
     {
+      "source": "/dostava-borova/:loc/odvoz-bora",
+      "destination": "/dostava-borova/:loc",
+      "permanent": true
+    },
+    {
+      "source": "/odvoz-borova",
+      "destination": "/dostava-borova",
+      "permanent": true
+    },
+    {
+      "source": "/savjeti/odvoz-i-recikliranje-bora",
+      "destination": "/savjeti",
+      "permanent": true
+    },
+    {
       "source": "/:path*",
       "has": [
         {

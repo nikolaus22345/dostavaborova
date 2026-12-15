@@ -42,12 +42,6 @@ export const GUIDES = [
 <h2>Privikavanje</h2><p>Nakon blagdana drvce ne iznosite odmah na mraz. Ostavite ga 5–7 dana u hladnijem prostoru (garaža, stubište, zastakljeni balkon).</p>
 <h2>Sadnja</h2><p>Kada tlo nije smrznuto, iskopajte rupu dvostruko širu od tegle, posadite drvce na istu dubinu i dobro zalijte. Smreke vole sunčano do polusjenovito mjesto.</p>
 <p><a href="/bor-u-tegli">Naručite bor u tegli s dostavom</a>.</p>` },
-  { slug: 'odvoz-i-recikliranje-bora', title: 'Odvoz bora nakon blagdana u Zagrebu', h1: 'Što s borom nakon blagdana?', img: 'carry',
-    desc: 'Kako se riješiti božićnog drvca nakon blagdana u Zagrebu: odvoz od vrata, reciklažna dvorišta i kompostiranje. Bez iglica po stubištu.',
-    html: `<p>Kada blagdani prođu, drvce treba zbrinuti tako da završi u kompostu, a ne u miješanom otpadu.</p>
-<h2>Naš odvoz od vrata</h2><p>Uz narudžbu možete rezervirati <a href="/odvoz-borova">odvoz bora</a>: dođemo u dogovoreni termin, drvce iznesemo iz stana u vreći da iglice ne padaju po stubištu i odvezemo ga na zbrinjavanje.</p>
-<h2>Sami u reciklažno dvorište</h2><p>Bez ukrasa, lampica i stalka drvce možete predati u gradska reciklažna dvorišta kao biootpad. Provjerite radno vrijeme najbližeg dvorišta.</p>
-<h2>Bor u tegli</h2><p>Ako ste imali <a href="/bor-u-tegli">bor u tegli</a>, posadite ga – to je najbolje recikliranje.</p>` },
   { slug: 'kada-kupiti-bor', title: 'Kada kupiti bor za Božić? Najbolji termin', h1: 'Kada je najbolje vrijeme za kupnju bora', img: 'family',
     desc: 'Kada kupiti božićno drvce da bude svježe do blagdana? Termini za Nordijsku jelku, jelu, smreku i bor u tegli te savjeti za rezervaciju.',
     html: `<p>Termin ovisi o vrsti drvca i o tome kada ga želite okititi.</p>
@@ -70,8 +64,8 @@ export const GUIDES = [
 <h2>Postavljanje</h2><p>Krenite od debla prema vrhu grane i natrag, pa sljedeća grana. Tako lampice svijetle i iz unutrašnjosti krošnje.</p>
 <h2>Sigurnost</h2><ul><li>koristite samo LED lampice s oznakom CE</li><li>isključujte ih kada niste kod kuće</li><li>drvce redovito zalijevajte – suho drvce brže gori</li></ul>` },
   { slug: 'bozicno-drvce-za-urede', title: 'Božićno drvce za urede i tvrtke u Zagrebu', h1: 'Božićna drvca za urede, hotele i tvrtke', img: 'warehouse',
-    desc: 'Dostava i postavljanje velikih božićnih drvaca za urede, trgovine i hotele u Zagrebu. Kićenje, održavanje i odvoz na jednom mjestu.',
-    html: `<p>Za poslovne prostore nudimo kompletnu uslugu: dostavu, postavljanje u stalak, kićenje prema vašim bojama i odvoz nakon blagdana.</p>
+    desc: 'Dostava i postavljanje velikih božićnih drvaca za urede, trgovine i hotele u Zagrebu. Kićenje i održavanje na jednom mjestu.',
+    html: `<p>Za poslovne prostore nudimo kompletnu uslugu: dostavu, postavljanje u stalak, i kićenje prema vašim bojama.</p>
 <h2>Za koga?</h2><p>Uredi na Radničkoj i Žitnjaku, trgovine, restorani, hoteli, vrtići i škole.</p>
 <h2>Kako naručiti</h2><p>Pošaljite upit putem stranice <a href="/za-tvrtke">Za tvrtke</a> s brojem i visinom stabala, a ponudu šaljemo isti dan.</p>` },
   { slug: 'povijest-bozicnog-drvca', title: 'Kratka povijest božićnog drvca u Hrvatskoj', h1: 'Odakle običaj kićenja božićnog drvca?', img: 'baubles',
