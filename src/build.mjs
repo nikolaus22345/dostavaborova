@@ -179,7 +179,7 @@ ${MAPSECT}`,
 layout({
   url: '/katalog', title: `Katalog borova ${SITE.year} – slike, visine i cijene`,
   desc: `Katalog božićnih drvaca s pravim fotografijama: ${kAvail.length} dostupnih borova (nordijska jelka, obična i srebrna smreka, borovi u tegli) s visinom i cijenom. Dostava u Zagrebu.`,
-  h1: 'Katalog borova', lead: `Svaki bor slikan je na našem prodajnom mjestu i ima svoj broj. Dostupno: ${kAvail.length}, prodano: ${kSold.length}.`,
+  h1: 'Katalog borova', lead: `Svaki bor slikan je na našem prodajnom mjestu i ima svoj broj. Trenutno dostupno: ${kAvail.length} borova.`,
   crumbs: [['Katalog borova', '/katalog']],
   body: `<section><div class="w">${catalogGrid(true)}<p class="note" style="margin-top:16px">Katalog ažuriramo svakodnevno. Ne vidite odgovarajuću visinu? Nazovite <a href="tel:${SITE.phoneHref}">${SITE.phone}</a> – na prodajnom mjestu imamo i borove koji još nisu slikani.</p></div></section>${MAPSECT}`,
   schema: [{ '@context': 'https://schema.org', '@type': 'ItemList', name: 'Katalog borova', itemListElement: kAvail.map((k, i) => ({ '@type': 'ListItem', position: i + 1, item: { '@type': 'Product', name: `${k.name}${k.height ? ` ${k.height} cm` : ''} (bor ${k.code})`, image: `${SITE.domain}/img/katalog/bor-${k.code}.jpg`, offers: { '@type': 'Offer', price: k.price, priceCurrency: 'EUR', availability: 'https://schema.org/InStock' } } })) }],
