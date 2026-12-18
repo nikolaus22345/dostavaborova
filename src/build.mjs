@@ -91,7 +91,7 @@ function orgSchema() {
 }
 
 const MAPS = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(SITE.street + ', Zagreb');
-const INFO = `<div class="info">📍 <strong>Prodajno mjesto:</strong> <a href="${MAPS}" rel="nofollow noopener" target="_blank">${SITE.street}, Zagreb (Sesvete)</a> · <strong>Prodaja kreće ${SITE.saleStart}.</strong> · 🕗 Radno vrijeme: <strong>${SITE.hours}</strong> · 🚚 Dostava je moguća <strong>samo na području Grada Zagreba</strong>. Drvce možete preuzeti i sami na prodajnom mjestu.</div>`;
+const INFO = `<div class="info">📍 <strong>Prodajno mjesto:</strong> <a href="${MAPS}" rel="nofollow noopener" target="_blank">${SITE.street}, Zagreb (Sesvete)</a> · <strong>Prodaja kreće ${SITE.saleStart}.</strong> · 🕗 Radno vrijeme: <strong>${SITE.hours}</strong> · 🚚 <strong>${SITE.lastDelivery}</strong> · 🚚 Dostava je moguća <strong>samo na području Grada Zagreba</strong>. Drvce možete preuzeti i sami na prodajnom mjestu.</div>`;
 
 function layout({ url, title, desc, h1, lead, heroImg = 'hero', crumbs = [], body, schema = [], faq = [] }) {
   if (title.length > 60) title = clip(title, 60);
@@ -134,7 +134,7 @@ function orderForm(prefLoc = '', prefType = '', idp = 'f') {
   return `<form class="order box"${idp === 'f' ? ' id="narudzba"' : ''}><h3>Brza narudžba</h3>
 <label for="${idp}1">Drvce</label><select id="${idp}1" name="Drvce"><optgroup label="Borovi iz kataloga">${kAvail.map(k => `<option>${kLabel(k)}</option>`).join('')}</optgroup><optgroup label="Ili odaberite vrstu">${TYPES.map(t => t.offers.map((o, i) => `<option${t.slug === prefType && i === 0 ? ' selected' : ''}>${offerName(t, o)} – ${eur(o.price)}</option>`).join('')).join('')}</optgroup></select>
 <label for="${idp}3">Kvart / adresa</label><input id="${idp}3" name="Adresa" required value="${esc(prefLoc)}" placeholder="Ulica i kućni broj, kvart">
-<label for="${idp}4">Željeni datum dostave</label><input id="${idp}4" name="Datum" type="date">
+<label for="${idp}4">Željeni datum dostave</label><input id="${idp}4" name="Datum" type="date" min="${SITE.year}-12-01" max="${SITE.year}-12-23"><span class="note">${SITE.lastDelivery}</span>
 <label for="${idp}5">Ime i telefon</label><input id="${idp}5" name="Ime i telefon" required placeholder="Ime, broj mobitela" autocomplete="tel">
 <label for="${idp}6">Dodaci</label><select id="${idp}6" name="Dodaci"><option value="">bez dodataka</option><option>stalak</option><option>stalak + postavljanje</option></select>
 <label for="${idp}7">Napomena</label><textarea id="${idp}7" name="Napomena" rows="2" placeholder="Kat, lift, željeno vrijeme…"></textarea>
@@ -142,9 +142,9 @@ function orderForm(prefLoc = '', prefType = '', idp = 'f') {
 <p><button class="btn" type="submit">Pošalji narudžbu</button></p><p class="st note" role="status"></p><p class="note">Plaćanje gotovinom pri dostavi. Potvrdu termina šaljemo u roku od sat vremena.</p></form>`;
 }
 
-const kLabel = k => `Bor ${k.code} – ${k.name}${k.height ? ` ${k.height} cm` : ''} – ${eur(k.price)}${k.ordered ? ` (naručeno, ${k.ordered})` : ''}`;
+const kLabel = k => `Bor ${k.code} – ${k.name}${k.height ? ` ${k.height} cm` : ''} – ${eur(k.price)}${k.ordered ? ` (dostupno za dostave ${k.ordered})` : ''}`;
 const KCATS = [['sve', 'Svi borovi'], ['nordijska', 'Nordijska jelka'], ['smreka', 'Obična smreka'], ['srebrna', 'Srebrna smreka'], ['tegla', 'U tegli']];
-const kCard = k => `<div class="card kc${k.sold ? ' sold' : ''}" data-cat="${k.cat}"><span class="kb">Bor ${k.code}</span><span class="ks${k.ordered && !k.sold ? ' ord' : ''}">${k.sold ? 'Prodano' : k.ordered ? `Naručeno – ${k.ordered}` : 'Dostupno'}</span><img src="/img/katalog/bor-${k.img || k.code}.jpg" alt="${esc(k.name)}${k.height ? ` ${k.height} cm` : ''} – bor ${k.code}, fotografija s prodajnog mjesta Sesvetska cesta 34" width="500" height="750" loading="lazy" decoding="async"><div class="p"><h3>${k.name}</h3><p class="meta">${k.heightText || (k.height ? `Visina ${k.height} cm` : 'Visina na upit')}</p>${k.ordered && !k.sold ? `<p class="meta ordn">Naručeno od uzgajivača, ${k.ordered} na prodajno mjesto. Možete ga naručiti već sada. Fotografija je primjer iste vrste.</p>` : ''}<p class="price">${eur(k.price)}</p>${k.sold ? '<p class="note">Ovaj bor je prodan.</p>' : `<a class="btn" href="/narudzba" data-o="${esc(kLabel(k))}">Naruči ovaj bor</a>`}</div></div>`;
+const kCard = k => `<div class="card kc${k.sold ? ' sold' : ''}" data-cat="${k.cat}"><span class="kb">Bor ${k.code}</span><span class="ks${k.ordered && !k.sold ? ' ord' : ''}">${k.sold ? 'Prodano' : k.ordered ? `Dostupno ${k.ordered}` : 'Dostupno'}</span><img src="/img/katalog/bor-${k.img || k.code}.jpg" alt="${esc(k.name)}${k.height ? ` ${k.height} cm` : ''} – bor ${k.code}, fotografija s prodajnog mjesta Sesvetska cesta 34" width="500" height="750" loading="lazy" decoding="async"><div class="p"><h3>${k.name}</h3><p class="meta">${k.heightText || (k.height ? `Visina ${k.height} cm` : 'Visina na upit')}</p>${k.ordered && !k.sold ? `<p class="meta ordn">Dostupno za dostave ${k.ordered}. Možete ga naručiti već sada.</p>` : ''}<p class="price">${eur(k.price)}</p>${k.sold ? '<p class="note">Ovaj bor je prodan.</p>' : `<a class="btn" href="/narudzba" data-o="${esc(kLabel(k))}">Naruči ovaj bor</a>`}</div></div>`;
 const borN = n => `${n} ${n % 10 === 1 && n % 100 !== 11 ? 'bor' : [2, 3, 4].includes(n % 10) && ![12, 13, 14].includes(n % 100) ? 'bora' : 'borova'}`;
 const kAvail = CATALOG.filter(k => !k.sold), kStock = kAvail.filter(k => !k.ordered), kOrd = kAvail.filter(k => k.ordered), kSold = CATALOG.filter(k => k.sold);
 const catalogGrid = (filters = true, list = [...kAvail, ...kSold]) => `${filters ? `<div class="kf" role="group" aria-label="Filtriraj katalog">${KCATS.map(([v, l], i) => `<button type="button" data-f="${v}"${i ? '' : ' class="on"'}>${l}</button>`).join('')}</div>` : ''}<div class="kg">${list.map(kCard).join('')}</div>`;
@@ -162,7 +162,7 @@ layout({
   desc: `Svježa božićna drvca s dostavom na adresu u Zagrebu: Nordijska jelka, obična i srebrna smreka te bor u tegli. Istočni Zagreb (Dubrava, Sesvete, Peščenica, Maksimir) isti dan. Od ${minPrice} €.`,
   h1: 'Dostava borova u Zagrebu – svježe božićno drvce do vaših vrata',
   lead: 'Nordijske jelke, obične i srebrne smreke te borovi u tegli – dostavljeni i uneseni u stan bilo gdje u Gradu Zagrebu.',
-  body: `<section><div class="w"><h2>Katalog borova – odaberite svoje drvce</h2><p>Svaki bor je slikan na našem prodajnom mjestu na Sesvetskoj cesti 34 i ima svoj broj, visinu i cijenu. Odaberite bor, kliknite „Naruči ovaj bor” i dostavljamo ga na vašu adresu u Zagrebu. Trenutno dostupno: <strong>${borN(kStock.length)}</strong>${kOrd.length ? ` + ${kOrd.length} naručenih koji stižu ${kOrd[0].ordered.replace('stiže ','')}` : '.'}</p>${catalogGrid(true, kAvail)}<p style="margin-top:18px"><a class="btn g" href="/katalog">Cijeli katalog (i prodani borovi) →</a></p></div></section>
+  body: `<section><div class="w"><h2>Katalog borova – odaberite svoje drvce</h2><p>Svaki bor je slikan na našem prodajnom mjestu na Sesvetskoj cesti 34 i ima svoj broj, visinu i cijenu. Odaberite bor, kliknite „Naruči ovaj bor” i dostavljamo ga na vašu adresu u Zagrebu. Trenutno dostupno: <strong>${borN(kStock.length)}</strong>${kOrd.length ? ` + ${kOrd.length} za dostave ${kOrd[0].ordered}` : '.'} ${SITE.lastDelivery}</p>${catalogGrid(true, kAvail)}<p style="margin-top:18px"><a class="btn g" href="/katalog">Cijeli katalog (i prodani borovi) →</a></p></div></section>
 ${howItWorks}
 <section><div class="w"><h2>Vrste i cijene ${SITE.year}.</h2>${priceTable(TYPES.slice(0, 6))}<p class="note">Dostavljamo po cijelom Gradu Zagrebu, a najbrže u istočni Zagreb: Dubravu, Sesvete, Peščenicu i Maksimir. <a href="/dostava-borova">Sva područja dostave →</a></p></div></section>
 ${MAPSECT}`,
@@ -180,7 +180,7 @@ ${MAPSECT}`,
 layout({
   url: '/katalog', title: `Katalog borova ${SITE.year} – slike, visine i cijene`,
   desc: `Katalog božićnih drvaca s pravim fotografijama: ${kAvail.length} dostupnih borova (nordijska jelka, obična i srebrna smreka, borovi u tegli) s visinom i cijenom. Dostava u Zagrebu.`,
-  h1: 'Katalog borova', lead: `Svaki bor slikan je na našem prodajnom mjestu i ima svoj broj. Trenutno dostupno: ${borN(kStock.length)}${kOrd.length ? ` + ${kOrd.length} naručenih koji stižu ${kOrd[0].ordered.replace('stiže ','')}` : '.'}`,
+  h1: 'Katalog borova', lead: `Svaki bor slikan je na našem prodajnom mjestu i ima svoj broj. Trenutno dostupno: ${borN(kStock.length)}${kOrd.length ? ` + ${kOrd.length} za dostave ${kOrd[0].ordered}` : '.'} ${SITE.lastDelivery}`,
   crumbs: [['Katalog borova', '/katalog']],
   body: `<section><div class="w">${catalogGrid(true)}<p class="note" style="margin-top:16px">Katalog ažuriramo svakodnevno. Ne vidite odgovarajuću visinu? Nazovite <a href="tel:${SITE.phoneHref}">${SITE.phone}</a> – na prodajnom mjestu imamo i borove koji još nisu slikani.</p></div></section>${MAPSECT}`,
   schema: [{ '@context': 'https://schema.org', '@type': 'ItemList', name: 'Katalog borova', itemListElement: kAvail.map((k, i) => ({ '@type': 'ListItem', position: i + 1, item: { '@type': 'Product', name: `${k.name}${k.height ? ` ${k.height} cm` : ''} (bor ${k.code})`, image: `${SITE.domain}/img/katalog/bor-${k.img || k.code}.jpg`, offers: { '@type': 'Offer', price: k.price, priceCurrency: 'EUR', availability: k.ordered ? 'https://schema.org/PreOrder' : 'https://schema.org/InStock' } } })) }],
@@ -339,7 +339,7 @@ simple('/cijene', `Cijene borova ${SITE.year} i cijena dostave – Zagreb`, `Cij
 simple('/bor-u-tegli', 'Bor u tegli Zagreb – živo božićno drvce s dostavom', 'Bor u tegli s dostavom u Zagrebu: živo božićno drvce s korijenom koje nakon blagdana posadite u vrt. Obična smreka, srebrna smreka i Nordijska jelka u posudi.', 'Bor u tegli s dostavom', `<p>${T['bor-u-tegli'].body}</p><p><a href="/savjeti/bor-u-tegli-sadnja">Kako posaditi bor nakon blagdana →</a></p><h2>Cijene</h2>${priceTable([T['bor-u-tegli']])}`, { heroImg: 'farm' });
 simple('/za-tvrtke', 'Božićna drvca za tvrtke i urede u Zagrebu', 'Velika božićna drvca za urede, trgovine, hotele i vrtiće u Zagrebu: dostava, postavljanje i kićenje. R1 račun i ponuda isti dan.', 'Božićna drvca za tvrtke', GUIDES.find(g => g.slug === 'bozicno-drvce-za-urede').html, { heroImg: 'warehouse' });
 const allFaq = [
-  ['Do kada mogu naručiti bor?', 'Narudžbe primamo do 24. prosinca u podne, ali zadnji tjedan pred Božić termini se brzo pune.'],
+  ['Do kada mogu naručiti bor?', 'Zadnje dostave su 23. prosinca do 12 h, a na Badnjak (24.12.) ne dostavljamo. Zadnji tjedan pred Božić termini se brzo pune, pa naručite na vrijeme.'],
   ['Dostavljate li vikendom?', 'Da, tijekom sezone dostavljamo svaki dan, uključujući subote i nedjelje.'],
   ['Što ako drvce ne odgovara?', 'Ako drvce pri dostavi nije onakvo kakvo ste očekivali, zamijenit ćemo ga bez dodatnih troškova.'],
   ['Jesu li borovi svježi?', 'Drvca dobivamo s plantaža tijekom cijele sezone i čuvamo ih na hladnom, a rez obnavljamo neposredno prije dostave.'],

@@ -15,6 +15,7 @@ export const SITE = {
   season: 'od 15. prosinca do 24. prosinca',
   hours: 'svaki dan 8:00–22:00, 24.12. do 14:00',
   year: 2026,
+  lastDelivery: 'Zadnje dostave su 23.12. do 12 h. Na Badnjak (24.12.) ne dostavljamo.',
 };
 
 // Zone dostave
