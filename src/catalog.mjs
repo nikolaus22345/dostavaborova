@@ -1,6 +1,6 @@
 // Katalog pojedinačnih borova (izvor: Google Sheet "Prodaja borova 2026", list Slikani borovi). Za prodano promijeni sold na true.
 export const CATALOG = [
-  { code: '001', name: 'Nordijska jelka', cat: 'nordijska', height: 220, price: 95, sold: false },
+  { code: '001', name: 'Nordijska jelka', cat: 'nordijska', height: 220, price: 95, sold: true },
   { code: '002', name: 'Nordijska jelka u tegli', cat: 'tegla', height: 160, price: 75, sold: true },
   { code: '003', name: 'Nordijska jelka', cat: 'nordijska', height: 220, price: 95, sold: true },
   { code: '004', name: 'Nordijska jelka', cat: 'nordijska', height: 200, price: 100, sold: true },
@@ -32,7 +32,7 @@ export const CATALOG = [
   { code: '031', name: 'Nordijska jelka u tegli', cat: 'tegla', height: 140, price: 75, sold: true },
   { code: '032', name: 'Nordijska jelka u tegli', cat: 'tegla', height: 170, price: 75, sold: false },
   { code: '033', name: 'Nordijska jelka u tegli', cat: 'tegla', height: 150, price: 75, sold: true },
-  { code: '034', name: 'Nordijska jelka u tegli', cat: 'tegla', height: 170, price: 75, sold: false },
+  { code: '034', name: 'Nordijska jelka u tegli', cat: 'tegla', height: 170, price: 75, sold: true },
   { code: '035', name: 'Nordijska jelka u tegli', cat: 'tegla', height: 155, price: 75, sold: true },
   { code: '037', name: 'Nordijska jelka', cat: 'nordijska', height: 170, price: 75, sold: false },
   { code: '038', name: 'Nordijska jelka', cat: 'nordijska', height: 170, price: 75, sold: false },
