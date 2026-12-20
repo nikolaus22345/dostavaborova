@@ -63,7 +63,7 @@ export const CATALOG = [
   { code: '064', name: 'Nordijska jelka', cat: 'nordijska', height: 220, price: 100, sold: false },
   { code: '065', name: 'Nordijska jelka', cat: 'nordijska', height: 220, price: 105, sold: false },
   { code: '066', name: 'Nordijska jelka', cat: 'nordijska', height: 210, price: 95, sold: false },
-  { code: '067', name: 'Nordijska jelka', cat: 'nordijska', height: 230, price: 105, sold: false },
+  { code: '067', name: 'Nordijska jelka', cat: 'nordijska', height: 230, price: 105, sold: true },
   { code: '068', name: 'Nordijska jelka', cat: 'nordijska', height: 210, price: 100, sold: false },
   { code: '069', name: 'Nordijska jelka', cat: 'nordijska', height: 220, price: 105, sold: false },
   { code: '070', name: 'Nordijska jelka', cat: 'nordijska', height: 210, price: 100, sold: false },
