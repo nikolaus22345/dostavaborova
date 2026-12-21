@@ -101,7 +101,7 @@ export const CATALOG = [
   { code: 'S-NJ2-6', sample: true, img: '073', name: 'Nordijska jelka', cat: 'nordijska', height: null, heightText: 'Visina 200–250 cm', price: 100, sold: false },
   { code: 'S-NJ2-7', sample: true, img: '076', name: 'Nordijska jelka', cat: 'nordijska', height: null, heightText: 'Visina 200–250 cm', price: 100, sold: false },
   { code: 'S-NJ15-1', sample: true, img: '012', name: 'Nordijska jelka', cat: 'nordijska', height: null, heightText: 'Visina 150–200 cm', price: 75, sold: false },
-  { code: 'S-NJ15-2', sample: true, img: '036', name: 'Nordijska jelka', cat: 'nordijska', height: null, heightText: 'Visina 150–200 cm', price: 75, sold: false },
+  { code: 'S-NJ15-2', sample: true, img: '090', name: 'Nordijska jelka', cat: 'nordijska', height: null, heightText: 'Visina 150–200 cm', price: 75, sold: false },
   { code: 'S-NJ15-3', sample: true, img: '037', name: 'Nordijska jelka', cat: 'nordijska', height: null, heightText: 'Visina 150–200 cm', price: 75, sold: false },
   { code: 'S-NJ15-4', sample: true, img: '038', name: 'Nordijska jelka', cat: 'nordijska', height: null, heightText: 'Visina 150–200 cm', price: 75, sold: false },
   { code: 'S-NJ15-5', sample: true, img: '039', name: 'Nordijska jelka', cat: 'nordijska', height: null, heightText: 'Visina 150–200 cm', price: 75, sold: false },
