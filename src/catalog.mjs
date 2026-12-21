@@ -90,5 +90,5 @@ export const CATALOG = [
   { code: '096', name: 'Nordijska jelka', cat: 'nordijska', height: 180, price: 75, sold: false },
   { code: '097', name: 'Nordijska jelka', cat: 'nordijska', height: 185, price: 75, sold: false },
   { code: '098', name: 'Nordijska jelka', cat: 'nordijska', height: 160, price: 75, sold: false },
-  { code: 'N035', img: '035', name: 'Nordijska jelka u tegli', cat: 'tegla', height: null, heightText: 'Visina 100–180 cm', price: 75, sold: false, ordered: 'od 19.12.' },
+  { code: 'N035', img: '035', name: 'Nordijska jelka u tegli', cat: 'tegla', height: null, heightText: 'Visina 100–180 cm', price: 75, sold: true, ordered: 'od 19.12.' },
 ];
