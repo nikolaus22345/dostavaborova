@@ -52,6 +52,12 @@ export const SIZES = [
   { slug: '250-300-cm', label: '250–300 cm', ceil: 'stropove od 3,2 m', use: 'galerije, predvorja, urede i kuće s otvorenim stropom', stand: 'profesionalni stalak s vijcima', water: '2–3 l' },
 ];
 
+// Akcija: cijene u offers i u catalog.mjs ostaju redovne, a popust se računa ovdje. Za kraj akcije stavite SALE = false.
+export const SALE = true;
+export const saleOff = overTwoM => overTwoM ? 20 : 10;
+export const onSale = (item, overTwoM) => SALE && !item.sold && item.price != null ? { ...item, was: item.price, price: item.price - saleOff(overTwoM) } : item;
+for (const t of TYPES) t.offers = t.offers.map(o => onSale(o, o.size === '200-250-cm' || o.size === '250-300-cm'));
+
 export const eur = p => p == null ? 'cijena na upit' : (Number.isInteger(p) ? String(p) : p.toFixed(2).replace('.', ',')) + ' €';
 const priced = t => t.offers.filter(o => o.price != null);
 export const low = t => Math.min(...priced(t).map(o => o.price));
@@ -60,3 +66,5 @@ export const offerName = (t, o) => t.slug === 'bor-u-tegli' ? o.label : o.size ?
 export const fromPrice = t => (priced(t).length > 1 || priced(t).length < t.offers.length ? 'od ' : '') + eur(low(t));
 export const priceText = t => t.offers.length === 1 ? eur(t.offers[0].price) : t.offers.map(o => `${o.label} ${eur(o.price)}`).join(', ');
 export const hasPrice = o => o.price != null;
+// Cijena za prikaz u HTML-u: prekrižena redovna, nova i iznos popusta
+export const priceHtml = o => o.was ? `<s class="was">${eur(o.was)}</s> <span class="now">${eur(o.price)}</span> <span class="off">−${eur(o.was - o.price)}</span>` : eur(o.price);
