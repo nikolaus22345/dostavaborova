@@ -6,7 +6,7 @@ import { TYPES, SIZES, img, CREDITS, eur, low, high, offerName, fromPrice, price
 import { CATALOG as CATALOG_RAW } from './catalog.mjs';
 import { GUIDES } from './guides.mjs';
 
-const CATALOG = CATALOG_RAW.filter(k => POTS || k.cat !== 'tegla').map(k => onSale(k, k.height > 200));
+const CATALOG = CATALOG_RAW.filter(k => POTS || k.cat !== 'tegla').map(k => onSale(k, k.cat === 'nordijska' && k.height > 200));
 const OUT = path.resolve(process.argv[2] || 'dist');
 fs.rmSync(OUT, { recursive: true, force: true });
 const pages = [];
