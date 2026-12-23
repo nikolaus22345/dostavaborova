@@ -103,7 +103,7 @@ const kGroupN = kAvail.reduce((m, k) => (m[kGroup(k)] = (m[kGroup(k)] || 0) + kQ
 const lastFew = k => !k.sold && kGroupN[kGroup(k)] <= 2;
 const INFO = `<div class="info">🎄 <strong>Još ${borN(kStockN)} na zalihi</strong> – <a href="/katalog">pogledajte katalog</a> · 📍 <strong>Prodajno mjesto:</strong> <a href="${MAPS}" rel="nofollow noopener" target="_blank">${SITE.street}, Zagreb (Sesvete)</a> · <strong>Prodaja kreće ${SITE.saleStart}.</strong> · 🕗 Radno vrijeme: <strong>${SITE.hours}</strong> · 🚚 <strong>${SITE.lastDelivery}</strong> · 🚚 Dostava je moguća <strong>samo na području Grada Zagreba</strong>. Drvce možete preuzeti i sami na prodajnom mjestu.</div>`;
 
-const SALE_BAR = SALE ? '<div class="sale">🎁 Blagdanski popust: svi borovi sniženi su za 15 do 25 €. <a href="/katalog">Pogledajte snižene borove</a></div>' : '';
+const SALE_BAR = SALE ? '<div class="sale">🎁 Blagdanski popust: svi borovi sniženi su za 15 do 30 €. <a href="/katalog">Pogledajte snižene borove</a></div>' : '';
 
 function layout({ url, title, desc, h1, lead, heroImg = 'hero', crumbs = [], body, schema = [], faq = [] }) {
   if (title.length > 60) title = clip(title, 60);

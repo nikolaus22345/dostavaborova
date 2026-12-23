@@ -55,9 +55,9 @@ export const SIZES = [
   { slug: '250-300-cm', label: '250–300 cm', ceil: 'stropove od 3,2 m', use: 'galerije, predvorja, urede i kuće s otvorenim stropom', stand: 'profesionalni stalak s vijcima', water: '2–3 l' },
 ];
 
-// Akcija: −15 €, Nordijske jelke više od 2 m −25 € (smreke uvijek −15 €). Cijene u offers i u catalog.mjs ostaju redovne, a popust se računa ovdje. Za kraj akcije stavite SALE = false.
+// Akcija: −15 €, Nordijske jelke više od 2 m −30 € (smreke uvijek −15 €). Cijene u offers i u catalog.mjs ostaju redovne, a popust se računa ovdje. Za kraj akcije stavite SALE = false.
 export const SALE = true;
-export const saleOff = overTwoM => overTwoM ? 25 : 15;
+export const saleOff = overTwoM => overTwoM ? 30 : 15;
 export const onSale = (item, overTwoM) => SALE && !item.sold && item.price != null ? { ...item, was: item.price, price: item.price - saleOff(overTwoM) } : item;
 for (const t of TYPES) t.offers = t.offers.map(o => onSale(o, o.size === '200-250-cm' || o.size === '250-300-cm'));
 
