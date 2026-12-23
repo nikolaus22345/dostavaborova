@@ -15,11 +15,11 @@ export const SITE = {
   season: 'od 15. prosinca do 24. prosinca',
   hours: 'svaki dan 8:00–22:00, 24.12. do 14:00',
   year: 2026,
-  lastDelivery: 'Zadnje dostave su 23.12. do 12 h. Na Badnjak (24.12.) ne dostavljamo.',
+  lastDelivery: 'Narudžbe za dostavu 23.12. primamo do 18 h. Na Badnjak (24.12.) ne dostavljamo.',
 };
 
 // Zone dostave
 export const ZONES = {
-  1: { name: 'Istočni Zagreb', fee: null, feeNote: '10 €, 15 € ili 20 €, ovisno o području – točnu cijenu javljamo pri potvrdi narudžbe', when: 'isti dan za narudžbe zaprimljene do 12 sati', window: '2-satni termin po izboru' },
+  1: { name: 'Istočni Zagreb', fee: null, feeNote: '10 €, 15 € ili 20 €, ovisno o području – točnu cijenu javljamo pri potvrdi narudžbe', when: 'isti dan za narudžbe zaprimljene do 18 sati', window: '2-satni termin po izboru' },
   2: { name: 'Ostatak Zagreba', fee: null, feeNote: '10 €, 15 € ili 20 €, ovisno o području – točnu cijenu javljamo pri potvrdi narudžbe', when: 'sljedeći radni dan, a često i isti dan', window: '3-satni termin po izboru' },
 };

@@ -179,7 +179,7 @@ ${MAPSECT}`,
   faq: [
     ['Koliko košta dostava bora u Zagrebu?', `U istočnom Zagrebu (Dubrava, Sesvete, Peščenica – Žitnjak, Maksimir) i u ostatku Zagreba dostava je 10 €, 15 € ili 20 €, ovisno o području. Točnu cijenu javljamo pri potvrdi narudžbe. Dostavljamo samo na području Grada Zagreba.`],
     ['Gdje je prodajno mjesto i kada počinje prodaja?', `Prodajno mjesto je na adresi ${SITE.street} u Zagrebu (Sesvete). Prodaja kreće ${SITE.saleStart}.`],
-    ['Mogu li dobiti bor isti dan?', 'Da – u istočnom Zagrebu za narudžbe zaprimljene do 12 sati, a u ostatku grada najčešće također, ovisno o rasporedu ruta.'],
+    ['Mogu li dobiti bor isti dan?', 'Da – u istočnom Zagrebu za narudžbe zaprimljene do 18 sati, a u ostatku grada najčešće također, ovisno o rasporedu ruta.'],
     ['Unosite li bor u stan?', 'Da, drvce unosimo do vrata stana. Do 4. kata bez lifta unos je bez doplate.'],
     ['Koje drvce najdulje traje?', 'Nordijska jelka uz redovito zalijevanje drži iglice 4 do 6 tjedana.'],
     ['Kako mogu platiti?', 'Gotovinom pri dostavi, a tvrtke i virmanski uz račun R1.'],
@@ -349,7 +349,7 @@ simple('/cijene', `Cijene borova ${SITE.year} i cijena dostave – Zagreb`, `Cij
 simple('/bor-u-tegli', 'Bor u tegli Zagreb – živo božićno drvce s dostavom', 'Bor u tegli s dostavom u Zagrebu: živo božićno drvce s korijenom koje nakon blagdana posadite u vrt. Obična smreka, srebrna smreka i Nordijska jelka u posudi.', 'Bor u tegli s dostavom', `<p>${T['bor-u-tegli'].body}</p><p><a href="/savjeti/bor-u-tegli-sadnja">Kako posaditi bor nakon blagdana →</a></p><h2>Cijene</h2>${priceTable([T['bor-u-tegli']])}`, { heroImg: 'farm' });
 simple('/za-tvrtke', 'Božićna drvca za tvrtke i urede u Zagrebu', 'Velika božićna drvca za urede, trgovine, hotele i vrtiće u Zagrebu: dostava, postavljanje i kićenje. R1 račun i ponuda isti dan.', 'Božićna drvca za tvrtke', GUIDES.find(g => g.slug === 'bozicno-drvce-za-urede').html, { heroImg: 'warehouse' });
 const allFaq = [
-  ['Do kada mogu naručiti bor?', 'Zadnje dostave su 23. prosinca do 12 h, a na Badnjak (24.12.) ne dostavljamo. Zadnji tjedan pred Božić termini se brzo pune, pa naručite na vrijeme.'],
+  ['Do kada mogu naručiti bor?', 'Narudžbe za dostavu 23. prosinca primamo do 18 h, a na Badnjak (24.12.) ne dostavljamo. Zadnji tjedan pred Božić termini se brzo pune, pa naručite na vrijeme.'],
   ['Dostavljate li vikendom?', 'Da, tijekom sezone dostavljamo svaki dan, uključujući subote i nedjelje.'],
   ['Što ako drvce ne odgovara?', 'Ako drvce pri dostavi nije onakvo kakvo ste očekivali, zamijenit ćemo ga bez dodatnih troškova.'],
   ['Jesu li borovi svježi?', 'Drvca dobivamo s plantaža tijekom cijele sezone i čuvamo ih na hladnom, a rez obnavljamo neposredno prije dostave.'],
