@@ -3,13 +3,12 @@ import { TYPES, priceHtml } from './trees.mjs';
 const offer = (slug, i = 0) => TYPES.find(t => t.slug === slug).offers[i];
 export const GUIDES = [
   { slug: 'kako-odabrati-bozicno-drvce', title: 'Kako odabrati božićno drvce: vodič za 2026.', h1: 'Kako odabrati pravo božićno drvce', img: 'pick',
-    desc: 'Nordijska jelka, smreka ili bor u tegli? Usporedba vrsta, visina i cijena da odaberete božićno drvce koje će izgledati lijepo do Sveta tri kralja.',
+    desc: 'Nordijska jelka, obična ili srebrna smreka? Usporedba vrsta, visina i cijena da odaberete božićno drvce koje će izgledati lijepo do Sveta tri kralja.',
     html: `<p>Pravo božićno drvce birate prema tri stvari: koliko dugo ga želite držati u stanu, koliko imate prostora i koliko vam je važan miris.</p>
 <h2>1. Koliko dugo će stajati?</h2><p>Ako bor kitite početkom prosinca, birajte <a href="/vrste/nordmann-jelka">Nordijsku jelku</a> – drži iglice 4 do 6 tjedana. Za kraće razdoblje (od 20. prosinca) odlično će poslužiti i povoljnija <a href="/vrste/smreka">obična smreka</a>.</p>
 <h2>2. Koliko imate prostora?</h2><p>Izmjerite visinu stropa i oduzmite 20–30 cm za stalak i zvijezdu na vrhu. Za većinu stanova dovoljna je <a href="/vrste/nordmann-jelka/150-200-cm">Nordijska jelka 150–200 cm</a>, a za kuće i visoke stropove birajte 200–250 ili 250–300 cm. Ako želite nešto posebno, <a href="/vrste/srebrna-smreka">srebrna smreka</a> ima plavkastu boju i vrlo čvrste grane.</p>
 <h2>3. Miris ili trajnost?</h2><p>Obična smreka najjače miriše, a Nordijska jelka najdulje traje. Ako želite oboje, uzmite Nordijsku jelku i u kut stavite nekoliko smrekovih grančica.</p>
-<h2>4. Djeca i ljubimci</h2><p>Mekane iglice Nordijske jelke ne bodu, pa su sigurniji izbor za domove s malom djecom, psima i mačkama.</p>
-<h2>5. Živo drvce?</h2><p><a href="/bor-u-tegli">Bor u tegli</a> možete nakon blagdana posaditi u vrt – samo ga u toplom stanu držite najviše 10 dana.</p>` },
+<h2>4. Djeca i ljubimci</h2><p>Mekane iglice Nordijske jelke ne bodu, pa su sigurniji izbor za domove s malom djecom, psima i mačkama.</p>` },
   { slug: 'kako-odrzati-bor-svjezim', title: 'Kako održati bor svježim do Sveta tri kralja', h1: 'Kako održati bor svježim cijele blagdane', img: 'lights',
     desc: 'Sedam provjerenih savjeta da vaš bor ne osipa iglice: svježi rez, voda, temperatura i položaj u stanu. Praktični vodič za nordijsku jelku i smreku.',
     html: `<p>Rezano drvce je i dalje živo – kroz deblo upija vodu, a o tome ovisi koliko će dugo zadržati iglice.</p>
@@ -30,7 +29,7 @@ export const GUIDES = [
     html: `<p>Najčešća pogreška je prevelik bor. Pravilo je jednostavno: visina stropa minus 30 cm.</p>
 <div class="tw"><table><thead><tr><th>Visina stropa</th><th>Preporučena visina drvca</th></tr></thead><tbody>
 <tr><td>2,4 m</td><td><a href="/vrste/nordmann-jelka/150-200-cm">150–200 cm</a> (idealno do 190)</td></tr><tr><td>2,6 m</td><td>do 220 cm</td></tr><tr><td>2,8 m</td><td><a href="/vrste/nordmann-jelka/200-250-cm">200–250 cm</a></td></tr><tr><td>3 m i više</td><td><a href="/vrste/nordmann-jelka/250-300-cm">250–300 cm</a></td></tr></tbody></table></div>
-<h2>Ne zaboravite širinu</h2><p>Nordijska jelka od 180 cm u donjem dijelu ima 100–120 cm promjera. Ako imate manje mjesta, birajte nižu jelku ili <a href="/bor-u-tegli">bor u tegli</a>.</p>
+<h2>Ne zaboravite širinu</h2><p>Nordijska jelka od 180 cm u donjem dijelu ima 100–120 cm promjera. Ako imate manje mjesta, birajte nižu jelku.</p>
 <h2>Lift i stubište</h2><p>Drvce dostavljamo umotano u mrežu, pa stane u većinu liftova do visine od oko 200 cm (nagnuto).</p>` },
   { slug: 'stalak-za-bozicno-drvce', title: 'Stalak za božićno drvce: kako odabrati pravi', h1: 'Kako odabrati stalak za božićno drvce', img: 'baubles',
     desc: 'Koji stalak za božićno drvce kupiti prema promjeru debla i visini bora? Savjeti za stabilnost, rezervoar za vodu i sigurnost.',
@@ -43,11 +42,11 @@ export const GUIDES = [
 <h2>Zalijevanje</h2><p>Zemlja treba biti stalno blago vlažna, ali ne mokra. Svaka dva dana dodajte čašu ili dvije vode.</p>
 <h2>Privikavanje</h2><p>Nakon blagdana drvce ne iznosite odmah na mraz. Ostavite ga 5–7 dana u hladnijem prostoru (garaža, stubište, zastakljeni balkon).</p>
 <h2>Sadnja</h2><p>Kada tlo nije smrznuto, iskopajte rupu dvostruko širu od tegle, posadite drvce na istu dubinu i dobro zalijte. Smreke vole sunčano do polusjenovito mjesto.</p>
-<p><a href="/bor-u-tegli">Naručite bor u tegli s dostavom</a>.</p>` },
+<p><strong>Borovi u tegli za ovu sezonu su rasprodani.</strong> Rezana drvca pogledajte u <a href="/katalog">katalogu</a>.</p>` },
   { slug: 'kada-kupiti-bor', title: 'Kada kupiti bor za Božić? Najbolji termin', h1: 'Kada je najbolje vrijeme za kupnju bora', img: 'family',
-    desc: 'Kada kupiti božićno drvce da bude svježe do blagdana? Termini za Nordijsku jelku, jelu, smreku i bor u tegli te savjeti za rezervaciju.',
+    desc: 'Kada kupiti božićno drvce da bude svježe do blagdana? Termini za Nordijsku jelku, jelu i smreku te savjeti za rezervaciju.',
     html: `<p>Termin ovisi o vrsti drvca i o tome kada ga želite okititi.</p>
-<p>Prodaja na našem prodajnom mjestu (Sesvetska cesta 34) i dostava kreću 15. prosinca.</p><ul><li><strong>Nordijska jelka i srebrna smreka:</strong> odmah od 15. prosinca.</li><li><strong>Smreka:</strong> od 18. prosinca.</li><li><strong>Bor u tegli:</strong> par dana prije Badnjaka.</li></ul>
+<p>Prodaja na našem prodajnom mjestu (Sesvetska cesta 34) i dostava kreću 15. prosinca.</p><ul><li><strong>Nordijska jelka i srebrna smreka:</strong> odmah od 15. prosinca.</li><li><strong>Smreka:</strong> od 18. prosinca.</li></ul>
 <h2>Rezervirajte termin dostave</h2><p>Zadnji tjedan pred Božić najtraženiji je, pa termin dostave rezervirajte ranije. <a href="/narudzba">Naručite online</a>.</p>` },
   { slug: 'bor-i-kucni-ljubimci', title: 'Božićno drvce, psi i mačke: savjeti za siguran dom', h1: 'Božićno drvce i kućni ljubimci', img: 'closeLights',
     desc: 'Kako postaviti božićno drvce sigurno za pse i mačke: odabir vrste, stabilan stalak, lampice i ukrasi. Praktični savjeti za vlasnike ljubimaca.',

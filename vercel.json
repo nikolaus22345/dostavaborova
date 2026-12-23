@@ -20,6 +20,21 @@
   ],
   "redirects": [
     {
+      "source": "/bor-u-tegli",
+      "destination": "/katalog",
+      "permanent": false
+    },
+    {
+      "source": "/vrste/bor-u-tegli",
+      "destination": "/vrste",
+      "permanent": false
+    },
+    {
+      "source": "/dostava-borova/:loc/bor-u-tegli",
+      "destination": "/dostava-borova/:loc",
+      "permanent": false
+    },
+    {
       "source": "/dostava-borova/:loc/odvoz-bora",
       "destination": "/dostava-borova/:loc",
       "permanent": true

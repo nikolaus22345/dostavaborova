@@ -8,7 +8,7 @@ const ALL_DISTRICTS = [
     tip: 'U zgradama bez lifta (dio Retkovca i Trnave) stablo unosimo do stana bez doplate do 4. kata.' },
   { slug: 'sesvete', name: 'Sesvete', zone: 1, adj: ['gornja-dubrava', 'donja-dubrava', 'pescenica-zitnjak'],
     text: 'Sesvete su površinom najveća gradska četvrt, s više od trideset naselja: od gusto izgrađenog središta i Jelkovca do sela pod Medvednicom poput Kašine, Moravča i Vugrovca. U nizinskom dijelu dostavljamo svakodnevno, a za udaljenija naselja prema Glavnici i Planini slažemo rute tako da dostava stigne isti ili sljedeći dan.',
-    tip: 'Za kuće s dvorištem u Sesvetama često se biraju veća stabla (200–250 cm) ili bor u tegli koji se nakon blagdana posadi u vrt.' },
+    tip: 'Za kuće s dvorištem u Sesvetama često se biraju veća stabla (200–250 cm).' },
   { slug: 'pescenica-zitnjak', name: 'Peščenica – Žitnjak', zone: 1, adj: ['donja-dubrava', 'maksimir', 'trnje', 'novi-zagreb-istok', 'sesvete'],
     text: 'Peščenica – Žitnjak obuhvaća stambene kvartove poput Volovčice, Ferenščice, Folnegovićevog naselja i Savice-Šanci, ali i industrijski Žitnjak te naselja uz Savu (Kozari Bok, Ivanja Reka, Resnik). Upravo zbog blizine Slavonske avenije i Radničke ceste ovo nam je jedno od najbržih područja za dostavu.',
     tip: 'Tvrtke na Žitnjaku i u Radničkoj često naručuju veća stabla za recepcije i urede – javite nam se za ponudu s postavljanjem.' },
@@ -31,7 +31,7 @@ const ALL_DISTRICTS = [
     text: 'Gornji grad – Medveščak uključuje Gornji grad, Tuškanac, Ksaver, Šalatu, Zelengaj i Jabukovac. Strme i uske ulice traže manje dostavno vozilo, a mnoge kuće i vile imaju prostrane dnevne boravke u koje idu stabla od 2,5 m i više.',
     tip: 'Na Gornjem gradu i Jabukovcu dogovaramo točno mjesto istovara jer je zaustavljanje često moguće samo kratko.' },
   { slug: 'podsljeme', name: 'Podsljeme', zone: 2, adj: ['gornji-grad-medvescak', 'gornja-dubrava', 'maksimir', 'podsused-vrapce'],
-    text: 'Podsljeme se proteže uz južne padine Medvednice: Šestine, Gračani, Markuševec, Mlinovi i Bliznec. Uglavnom su to obiteljske kuće s vrtovima, pa je ovdje bor u tegli posebno popularan – nakon blagdana ga posadite u dvorište.',
+    text: 'Podsljeme se proteže uz južne padine Medvednice: Šestine, Gračani, Markuševec, Mlinovi i Bliznec. Uglavnom su to obiteljske kuće s vrtovima, pa su ovdje posebno popularna veća stabla.',
     tip: 'Ako je zimi snijeg na Sljemenskoj cesti i u Markuševcu, dostavu prilagođavamo uvjetima na cesti i javljamo vam novi termin.' },
   { slug: 'tresnjevka-sjever', name: 'Trešnjevka – sjever', zone: 2, adj: ['donji-grad', 'tresnjevka-jug', 'crnomerec', 'stenjevec'],
     text: 'Trešnjevka – sjever uključuje Rudeš, Ljubljanicu, Pongračevo, Voltino i Trešnjevački trg. Gusta gradnja i mnogo stanova znače da najviše dostavljamo stabla 150–180 cm, a često i stalke i mreže za lakši prijenos.',
@@ -46,7 +46,7 @@ const ALL_DISTRICTS = [
     text: 'Stenjevec čine Špansko, Malešnica, Stenjevec i Gajnice. Špansko i Malešnica su stambeni kvartovi s mnogo zgrada, a prema Gajnicama prevladavaju kuće, pa su ovdje traženi i veći borovi.',
     tip: 'Stenjevec uključujemo u zapadnu rutu dva puta dnevno.' },
   { slug: 'podsused-vrapce', name: 'Podsused – Vrapče', zone: 2, adj: ['stenjevec', 'crnomerec', 'podsljeme'],
-    text: 'Podsused – Vrapče obuhvaća Vrapče, Gornje Vrapče, Podsused, Dubravicu, Stupnik i Gornje Stupnike te Šestine ne – nego naselja prema Samoboru. Dominiraju kuće s dvorištima, pa je ovdje najviše narudžbi većih stabala i borova u tegli.',
+    text: 'Podsused – Vrapče obuhvaća Vrapče, Gornje Vrapče, Podsused, Dubravicu, Stupnik i Gornje Stupnike te Šestine ne – nego naselja prema Samoboru. Dominiraju kuće s dvorištima, pa je ovdje najviše narudžbi većih stabala.',
     tip: 'Na zapadni rub grada najčešće dostavljamo poslijepodne.' },
   { slug: 'brezovica', name: 'Brezovica', zone: 2, adj: ['novi-zagreb-zapad'],
     text: 'Brezovica je najjužnija gradska četvrt s naseljima poput Brezovice, Odranskog Obreža, Kupinečkog Kraljevca, Hudog Bitka i Desprima. Uglavnom su to obiteljske kuće, pa se ovdje često traže stabla od 2 do 3 metra.',
@@ -56,7 +56,7 @@ const ALL_DISTRICTS = [
     tip: 'Za okolicu dostave slažemo u rute, pa naručite barem dan ranije.' },
 ];
 // popravak teksta Podsused – Vrapče
-ALL_DISTRICTS.find(d => d.slug === 'podsused-vrapce').text = 'Podsused – Vrapče obuhvaća Vrapče, Gornje Vrapče, Podsused, Dubravicu, Gornje Stupnike i naselja prema Samoboru. Dominiraju kuće s dvorištima, pa je ovdje najviše narudžbi većih stabala i borova u tegli.';
+ALL_DISTRICTS.find(d => d.slug === 'podsused-vrapce').text = 'Podsused – Vrapče obuhvaća Vrapče, Gornje Vrapče, Podsused, Dubravicu, Gornje Stupnike i naselja prema Samoboru. Dominiraju kuće s dvorištima, pa je ovdje najviše narudžbi većih stabala.';
 
 // [naziv, četvrt, napomena (opcionalno), poštanski broj]
 export const DISTRICTS = ALL_DISTRICTS.filter(d => d.zone !== 3).map(d => ({ ...d, adj: d.adj.filter(a => a !== 'zagrebacka-zupanija') }));
@@ -64,7 +64,7 @@ export const DISTRICTS = ALL_DISTRICTS.filter(d => d.zone !== 3).map(d => ({ ...
 const L = [
   // Gornja Dubrava
   ['Dubrava', 'gornja-dubrava', 'Središte Dubrave oko Avenije Dubrava i tržnice Dubrava najprometnije je mjesto u istočnom Zagrebu, a nama je to praktički kućni prag – ovdje najčešće dostavljamo isti dan.', '10040'],
-  ['Granešina', 'gornja-dubrava', 'Granešina je mirno naselje obiteljskih kuća sjeverno od Avenije Dubrava, a dvorišta su idealna za bor u tegli.', '10040'],
+  ['Granešina', 'gornja-dubrava', 'Granešina je mirno naselje obiteljskih kuća sjeverno od Avenije Dubrava, pa se ovdje često biraju veća stabla.', '10040'],
   ['Granešinski Novaki', 'gornja-dubrava', 'Granešinski Novaki leže na brežuljcima prema Medvednici; ovdje dostavljamo veća stabla za prostrane kuće.', '10040'],
   ['Čučerje', 'gornja-dubrava', 'Čučerje je podsljemensko naselje s pogledom na grad, poznato po crkvi Pohođenja Blažene Djevice Marije; ulice su strme, pa se dostava ugovara ujutro.', '10040'],
   ['Novoselec', 'gornja-dubrava', null, '10040'],
@@ -146,7 +146,7 @@ const L = [
   ['Borongaj', 'pescenica-zitnjak', 'Borongaj je kvart uz istoimeni kampus i Borongajsku cestu, s obiteljskim kućama i novim stambenim zgradama.', '10000'],
   ['Borongaj-Lukšići', 'pescenica-zitnjak', null, '10000'],
   ['Donje Svetice', 'pescenica-zitnjak', null, '10000'],
-  ['Kozari Bok', 'pescenica-zitnjak', 'Kozari Bok je naselje kuća južno od Slavonske avenije, s mnogo dvorišta pogodnih za bor u tegli.', '10000'],
+  ['Kozari Bok', 'pescenica-zitnjak', 'Kozari Bok je naselje kuća južno od Slavonske avenije, s mnogo dvorišta.', '10000'],
   ['Kozari Putevi', 'pescenica-zitnjak', null, '10000'],
   ['Ivanja Reka', 'pescenica-zitnjak', 'Ivanja Reka je naselje kuća uz Savu na samom istoku grada, s dobrim pristupom s Radničke ceste.', '10000'],
   ['Resnik', 'pescenica-zitnjak', null, '10000'],
@@ -161,7 +161,7 @@ const L = [
   ['Ravnice', 'maksimir', 'Ravnice su kvart zgrada uz Maksimirsku cestu i tramvajsko okretište, s mnogo obitelji.', '10000'],
   ['Svetice', 'maksimir', 'Svetice su stambeni kvart oko crkve Majke Božje od Svetica, uz Ulicu Hrvatskog proljeća.', '10000'],
   ['Bukovac', 'maksimir', 'Bukovac je kvart kuća na brežuljcima iznad Maksimira, uz Bukovačku cestu.', '10000'],
-  ['Remete', 'maksimir', 'Remete su poznate po svetištu Majke Božje Remetske; kuće s vrtovima traže veća stabla i borove u tegli.', '10000'],
+  ['Remete', 'maksimir', 'Remete su poznate po svetištu Majke Božje Remetske; kuće s vrtovima traže veća stabla.', '10000'],
   ['Laščina', 'maksimir', null, '10000'],
   ['Dotrščina', 'maksimir', null, '10000'],
   ['Mašićeva', 'maksimir', null, '10000'],
